@@ -1,557 +1,549 @@
 "use client"
 
 import type React from "react"
-import { useState } from "react"
-import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
-import { Textarea } from "@/components/ui/textarea"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
-import { Calendar, Upload, FileText, X, MessageCircle, Clock, User, ChevronRight, CheckCircle } from "lucide-react"
+import { useState, useRef } from "react"
+import { StaffPanel } from "@/components/staff-panel"
 
-const departments = [
-"Asthma",
-"Kidney Stone",
-"Arthritis",
-"Piles",
-"Hair Problems",
-"Skin Problems",
-"Menstrual Disorder",
-"Impotency/Infertility",
-"Nervous Weakness",
-"Ulcer",
-"Others",
-]
+const TREATMENTS = [
+  "Asthma",
+  "Kidney Stones",
+  "Arthritis",
+  "Piles",
+  "Skin Diseases",
+  "Hair Problems",
+  "Infertility",
+  "Digestive Problems",
+  "General consultation",
+  "Impotency",
+  "Others",
+] as const
 
-const timeSlots = [
-  "10:00 AM",
-  "10:30 AM",
-  "11:00 AM",
-  "11:30 AM",
-  "12:00 PM",
-  "12:30 PM",
-  "5:00 PM",
-  "5:30 PM",
-  "6:00 PM",
-  "6:30 PM",
-  "7:00 PM",
-  "7:30 PM",
-  "8:00 PM",
-  "8:30 PM",
-]
+const GENDERS = ["Female", "Male", "Other", "Prefer not to say"] as const
 
-const appointmentTypes = [
-  "New Consultation",
-  "Follow-up Visit",
-  "Emergency Consultation",
-]
-
-const branches = [
+const BRANCHES = [
   {
-    name: "Vignesh hospital 2nd Agraharam branch",
-    number: "+919487161797"
+    label: "Vignesh Hospital - 2nd Agraharam Branch",
+    wa: "919487161797",
   },
   {
-    name: "Vignesh Hospital junction branch",
-    number: "+919616213713"
+    label: "Vignesh Hospital - Junction Branch",
+    wa: "919616213713",
   },
   {
-    name: "Ruthra clinic (A unit of vignesh hospital)",
-    number: "+919682926829"
-  }
-]
+    label: "Online Doctor Consultation",
+    wa: "919626361797",
+  },
+] as const
 
-interface UploadedFile {
-  file: File
-  preview: string
-  type: string
+interface AppointmentFormProps {
+  doctorName?: string
+  doctorWhatsapp?: string
 }
 
-export function AppointmentForm() {
-  const [formData, setFormData] = useState({
-    firstName: "",
-    lastName: "",
-    age: "",
-    gender: "",
-    phone: "",
-    address: "",
-    emergencyContact: "",
-    department: "",
-    appointmentType: "",
-    appointmentDate: "",
-    appointmentTime: "",
-    branch: "",
-  })
+type FieldKey = "name" | "age" | "gender" | "phone" | "address" | "treatment" | "date" | "time"
 
-  const [uploadedFiles, setUploadedFiles] = useState<UploadedFile[]>([])
-  const [isSubmitting, setIsSubmitting] = useState(false)
-  const [activeSection, setActiveSection] = useState<"personal" | "appointment">("personal")
+export function AppointmentForm({ doctorName, doctorWhatsapp }: AppointmentFormProps = {}) {
+  const [name, setName] = useState("")
+  const [age, setAge] = useState("")
+  const [gender, setGender] = useState("")
+  const [phone, setPhone] = useState("")
+  const [wa, setWa] = useState("")
+  const [address, setAddress] = useState("")
+  const [treatment, setTreatment] = useState("")
+  const [date, setDate] = useState("")
+  const [time, setTime] = useState("")
+  const [msg, setMsg] = useState("")
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    })
+  const [errors, setErrors] = useState<Partial<Record<FieldKey, boolean>>>({})
+  const [enquiryMessage, setEnquiryMessage] = useState<string | null>(null)
+  const [waLink, setWaLink] = useState<string | null>(null)
+
+  const nameRef = useRef<HTMLInputElement>(null)
+  const ageRef = useRef<HTMLInputElement>(null)
+  const genderRef = useRef<HTMLSelectElement>(null)
+  const phoneRef = useRef<HTMLInputElement>(null)
+  const addressRef = useRef<HTMLTextAreaElement>(null)
+  const treatmentRef = useRef<HTMLInputElement>(null)
+  const dateRef = useRef<HTMLInputElement>(null)
+  const timeRef = useRef<HTMLInputElement>(null)
+  const branchFirstBtnRef = useRef<HTMLButtonElement>(null)
+
+  const validators: Record<FieldKey, (v: string) => boolean> = {
+    name: (v) => v.trim().length >= 2,
+    age: (v) => v !== "" && Number(v) >= 0 && Number(v) <= 120,
+    gender: (v) => v !== "",
+    phone: (v) => v.replace(/\D/g, "").length >= 10,
+    address: (v) => v.trim().length >= 5,
+    treatment: (v) => v !== "",
+    date: (v) => v !== "",
+    time: (v) => v !== "",
   }
 
-  const handleSelectChange = (name: string, value: string) => {
-    setFormData({
-      ...formData,
-      [name]: value,
-    })
+  const clearErrorIfValid = (field: FieldKey, value: string) => {
+    if (errors[field] && validators[field](value)) {
+      setErrors((prev) => ({ ...prev, [field]: false }))
+    }
   }
 
-  const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const files = Array.from(e.target.files || [])
-
-    files.forEach((file) => {
-      if (file.size > 10 * 1024 * 1024) {
-        alert(`File ${file.name} is too large. Maximum size is 10MB.`)
-        return
-      }
-
-      const reader = new FileReader()
-      reader.onload = (event) => {
-        const newFile: UploadedFile = {
-          file,
-          preview: event.target?.result as string,
-          type: file.type,
-        }
-        setUploadedFiles((prev) => [...prev, newFile])
-      }
-      reader.readAsDataURL(file)
-    })
-  }
-
-  const removeFile = (index: number) => {
-    setUploadedFiles((prev) => prev.filter((_, i) => i !== index))
-  }
-
-  const sendToWhatsApp = () => {
-    if (!formData.branch) {
-      alert("Please select a branch")
-      return
+  const validate = (): boolean => {
+    const values: Record<FieldKey, string> = {
+      name,
+      age,
+      gender,
+      phone,
+      address,
+      treatment,
+      date,
+      time,
+    }
+    const refs: Record<FieldKey, React.RefObject<HTMLElement | null>> = {
+      name: nameRef,
+      age: ageRef,
+      gender: genderRef,
+      phone: phoneRef,
+      address: addressRef,
+      treatment: treatmentRef,
+      date: dateRef,
+      time: timeRef,
     }
 
-    const selectedBranch = branches.find(b => b.name === formData.branch)
-    if (!selectedBranch) {
-      alert("Invalid branch selected")
-      return
+    const nextErrors: Partial<Record<FieldKey, boolean>> = {}
+    let firstInvalid: FieldKey | null = null
+
+    for (const key of Object.keys(validators) as FieldKey[]) {
+      const bad = !validators[key](values[key])
+      nextErrors[key] = bad
+      if (bad && !firstInvalid) {
+        firstInvalid = key
+      }
     }
 
-    // Remove country code and any non-digit characters
-    const whatsappNumber = selectedBranch.number.replace(/\D/g, '').replace(/^91/, '')
+    setErrors(nextErrors)
 
-    const appointmentMessage = `
-🏥 *VIGNESH HOSPITAL - Appointment Request*
-
-📍 *Branch:* ${formData.branch}
-
-👤 *Personal Information:*
-• Name: ${formData.firstName} ${formData.lastName}
-• Age: ${formData.age} years
-• Gender: ${formData.gender}
-• Phone: ${formData.phone}
-• Address: ${formData.address}
-• Emergency Contact: ${formData.emergencyContact}
-
-📅 *Appointment Details:*
-• Department: ${formData.department}
-• Appointment Type: ${formData.appointmentType}
-• Preferred Date: ${formData.appointmentDate}
-• Preferred Time: ${formData.appointmentTime}
-
-📎 *Medical Reports:* ${uploadedFiles.length} file(s) uploaded
-${uploadedFiles.map((f, i) => `${i + 1}. ${f.file.name}`).join("\n")}
-
----
-*Please confirm this appointment request.*
-
-Thank you!
-    `.trim()
-
-    const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(appointmentMessage)}`
-    window.open(whatsappUrl, "_blank")
+    if (firstInvalid) {
+      refs[firstInvalid].current?.focus()
+      return false
+    }
+    return true
   }
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const openWhatsApp = (targetWa: string, message: string) => {
+    const cleanNumber = targetWa.replace(/\D/g, "")
+    const url = `https://wa.me/${cleanNumber}?text=${encodeURIComponent(message)}`
+    setWaLink(url)
+    window.open(url, "_blank", "noopener,noreferrer")
+  }
+
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    setIsSubmitting(true)
+    if (!validate()) return
 
-    try {
-      await new Promise((resolve) => setTimeout(resolve, 1000))
-      sendToWhatsApp()
-      setFormData({
-        firstName: "",
-        lastName: "",
-        age: "",
-        gender: "",
-        phone: "",
-        address: "",
-        emergencyContact: "",
-        department: "",
-        appointmentType: "",
-        appointmentDate: "",
-        appointmentTime: "",
-        branch: "",
-      })
-      setUploadedFiles([])
-      alert("Appointment request sent to WhatsApp successfully!")
-    } catch (error) {
-      alert("There was an error processing your request. Please try again.")
-    } finally {
-      setIsSubmitting(false)
+    const dateText = date
+      ? new Date(`${date}T00:00:00`).toLocaleDateString(undefined, {
+          day: "numeric",
+          month: "short",
+          year: "numeric",
+        })
+      : "Flexible"
+
+    const lines = [
+      "Appointment enquiry",
+      "",
+      ...(doctorName ? [`Doctor: Dr. ${doctorName}`] : []),
+      `Patient: ${name.trim()}`,
+      `Age: ${age.trim()}`,
+      `Gender: ${gender}`,
+      `Phone: ${phone.trim()}`,
+      `WhatsApp: ${wa.trim() || "Same as phone"}`,
+      `Address: ${address.trim()}`,
+      `Treatment: ${treatment}`,
+      `Preferred date: ${dateText}`,
+      `Preferred time: ${time || "Any time"}`,
+      `Message: ${msg.trim() || "-"}`,
+    ]
+
+    const message = lines.join("\n")
+    setEnquiryMessage(message)
+    setWaLink(null)
+
+    if (doctorWhatsapp) {
+      openWhatsApp(doctorWhatsapp, message)
+      return
     }
+
+    setTimeout(() => {
+      branchFirstBtnRef.current?.focus()
+    }, 0)
   }
+
+  const inputBaseClass =
+    "w-full text-base text-gray-900 bg-[#FBF7F2] border-[1.5px] rounded-xl px-3.5 py-3 min-h-[48px] transition-colors placeholder:text-gray-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus:border-green-700"
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50/50 to-white">
-      <div className="max-w-4xl mx-auto px-4 py-12">
-        <Card className="shadow-lg border-0 rounded-2xl overflow-hidden">
-          <CardHeader className="bg-gradient-to-r from-blue-600 to-blue-800 text-white p-6">
-            <CardTitle className="text-2xl font-bold flex items-center space-x-2">
-              <CheckCircle className="h-6 w-6" />
-              <span>Book Your Appointment</span>
-            </CardTitle>
-            <div className="flex pt-4 space-x-4">
-              <button
-                type="button"
-                className={`flex items-center space-x-2 pb-2 ${activeSection === "personal" ? "border-b-2 border-white font-medium" : "opacity-80"}`}
-                onClick={() => setActiveSection("personal")}
-              >
-                <span className="flex items-center justify-center w-6 h-6 rounded-full bg-white text-blue-600 text-sm font-bold">
-                  1
-                </span>
-                <span>Personal Details</span>
-              </button>
-              <button
-                type="button"
-                className={`flex items-center space-x-2 pb-2 ${activeSection === "appointment" ? "border-b-2 border-white font-medium" : "opacity-80"}`}
-                onClick={() => setActiveSection("appointment")}
-              >
-                <span className="flex items-center justify-center w-6 h-6 rounded-full bg-white text-blue-600 text-sm font-bold">
-                  2
-                </span>
-                <span>Appointment Details</span>
-              </button>
+    <div className="w-full max-w-[600px] mx-auto">
+      <form
+        id="enquiry"
+        onSubmit={handleSubmit}
+        noValidate
+        className="bg-white border border-gray-200 rounded-[20px] p-5 sm:p-7 shadow-sm"
+      >
+        <p className="text-[13px] text-gray-500 mb-[18px]">
+          <span className="text-[#B3261E] mr-0.5">*</span> Required fields
+        </p>
+
+        {/* Patient name */}
+        <div className="mb-[18px]">
+          <label htmlFor="name" className="block font-bold text-[15px] text-gray-900 mb-1.5">
+            Patient name<span className="text-[#B3261E] ml-0.5">*</span>
+          </label>
+          <input
+            ref={nameRef}
+            id="name"
+            name="name"
+            type="text"
+            autoComplete="name"
+            placeholder="Enter full name"
+            required
+            value={name}
+            aria-invalid={errors.name ? "true" : "false"}
+            onChange={(e) => {
+              setName(e.target.value)
+              clearErrorIfValid("name", e.target.value)
+            }}
+            className={`${inputBaseClass} ${errors.name ? "border-[#B3261E]" : "border-gray-200"}`}
+          />
+          {errors.name && (
+            <p className="text-[#B3261E] text-[13px] mt-1.5">Please enter the patient&apos;s name.</p>
+          )}
+        </div>
+
+        {/* Age & Gender */}
+        <div className="grid grid-cols-1 min-[381px]:grid-cols-2 gap-3 mb-[18px]">
+          <div>
+            <label htmlFor="age" className="block font-bold text-[15px] text-gray-900 mb-1.5">
+              Age (years)<span className="text-[#B3261E] ml-0.5">*</span>
+            </label>
+            <input
+              ref={ageRef}
+              id="age"
+              name="age"
+              type="number"
+              inputMode="numeric"
+              min={0}
+              max={120}
+              placeholder="e.g. 35"
+              required
+              value={age}
+              aria-invalid={errors.age ? "true" : "false"}
+              onChange={(e) => {
+                setAge(e.target.value)
+                clearErrorIfValid("age", e.target.value)
+              }}
+              className={`${inputBaseClass} ${errors.age ? "border-[#B3261E]" : "border-gray-200"}`}
+            />
+            {errors.age && (
+              <p className="text-[#B3261E] text-[13px] mt-1.5">Enter an age between 0 and 120.</p>
+            )}
+          </div>
+
+          <div>
+            <label htmlFor="gender" className="block font-bold text-[15px] text-gray-900 mb-1.5">
+              Gender<span className="text-[#B3261E] ml-0.5">*</span>
+            </label>
+            <select
+              ref={genderRef}
+              id="gender"
+              name="gender"
+              required
+              value={gender}
+              aria-invalid={errors.gender ? "true" : "false"}
+              onChange={(e) => {
+                setGender(e.target.value)
+                clearErrorIfValid("gender", e.target.value)
+              }}
+              className={`${inputBaseClass} ${errors.gender ? "border-[#B3261E]" : "border-gray-200"}`}
+            >
+              <option value="">Select</option>
+              {GENDERS.map((g) => (
+                <option key={g} value={g}>
+                  {g}
+                </option>
+              ))}
+            </select>
+            {errors.gender && <p className="text-[#B3261E] text-[13px] mt-1.5">Choose an option.</p>}
+          </div>
+        </div>
+
+        {/* Phone number */}
+        <div className="mb-[18px]">
+          <label htmlFor="phone" className="block font-bold text-[15px] text-gray-900 mb-1.5">
+            Phone number<span className="text-[#B3261E] ml-0.5">*</span>
+          </label>
+          <input
+            ref={phoneRef}
+            id="phone"
+            name="phone"
+            type="tel"
+            autoComplete="tel"
+            inputMode="tel"
+            placeholder="Enter phone number"
+            required
+            value={phone}
+            aria-invalid={errors.phone ? "true" : "false"}
+            onChange={(e) => {
+              setPhone(e.target.value)
+              clearErrorIfValid("phone", e.target.value)
+            }}
+            className={`${inputBaseClass} ${errors.phone ? "border-[#B3261E]" : "border-gray-200"}`}
+          />
+          {errors.phone && (
+            <p className="text-[#B3261E] text-[13px] mt-1.5">
+              Enter a valid phone number with at least 10 digits.
+            </p>
+          )}
+        </div>
+
+        {/* WhatsApp number (optional) */}
+        <div className="mb-[18px]">
+          <label htmlFor="wa" className="block font-bold text-[15px] text-gray-900 mb-1.5">
+            WhatsApp number <span className="font-medium text-gray-500 text-sm">(optional)</span>
+          </label>
+          <input
+            id="wa"
+            name="wa"
+            type="tel"
+            inputMode="tel"
+            placeholder="If different from phone"
+            value={wa}
+            onChange={(e) => setWa(e.target.value)}
+            className={`${inputBaseClass} border-gray-200`}
+          />
+        </div>
+
+        {/* Address */}
+        <div className="mb-[18px]">
+          <label htmlFor="address" className="block font-bold text-[15px] text-gray-900 mb-1.5">
+            Address<span className="text-[#B3261E] ml-0.5">*</span>
+          </label>
+          <textarea
+            ref={addressRef}
+            id="address"
+            name="address"
+            rows={3}
+            placeholder="Enter your address"
+            required
+            value={address}
+            aria-invalid={errors.address ? "true" : "false"}
+            onChange={(e) => {
+              setAddress(e.target.value)
+              clearErrorIfValid("address", e.target.value)
+            }}
+            className={`${inputBaseClass} min-h-[96px] resize-y ${errors.address ? "border-[#B3261E]" : "border-gray-200"}`}
+          />
+          {errors.address && (
+            <p className="text-[#B3261E] text-[13px] mt-1.5">Please add your address.</p>
+          )}
+        </div>
+
+        {/* Treatment chips */}
+        <fieldset className="mb-[18px]">
+          <legend className="font-bold text-[15px] text-gray-900 mb-2">
+            What would you like help with?<span className="text-[#B3261E] ml-0.5">*</span>
+          </legend>
+          <div className="flex flex-wrap gap-2" role="radiogroup" aria-describedby="treat-err">
+            {TREATMENTS.map((item, idx) => {
+              const checked = treatment === item
+              return (
+                <div key={item} className="relative">
+                  <input
+                    ref={idx === 0 ? treatmentRef : undefined}
+                    type="radio"
+                    id={`t-${idx}`}
+                    name="treatment"
+                    value={item}
+                    checked={checked}
+                    onChange={(e) => {
+                      setTreatment(e.target.value)
+                      setErrors((prev) => ({ ...prev, treatment: false }))
+                    }}
+                    className="peer sr-only"
+                  />
+                  <label
+                    htmlFor={`t-${idx}`}
+                    className={`inline-flex items-center min-h-[42px] px-3.5 rounded-full border-[1.5px] text-[14px] font-medium cursor-pointer select-none transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-amber-400 ${
+                      checked
+                        ? "bg-green-700 border-green-700 text-white"
+                        : "bg-[#FBF7F2] border-gray-200 text-gray-900 hover:border-green-600"
+                    }`}
+                  >
+                    {item}
+                  </label>
+                </div>
+              )
+            })}
+          </div>
+          {errors.treatment && (
+            <p id="treat-err" className="text-[#B3261E] text-[13px] mt-1.5">
+              Choose the area you want to enquire about.
+            </p>
+          )}
+        </fieldset>
+
+        {/* Preferred date & time */}
+        <div className="grid grid-cols-1 min-[381px]:grid-cols-2 gap-3 mb-[18px]">
+          <div>
+            <label htmlFor="date" className="block font-bold text-[15px] text-gray-900 mb-1.5">
+              Preferred date<span className="text-[#B3261E] ml-0.5">*</span>
+            </label>
+            <input
+              ref={dateRef}
+              id="date"
+              name="date"
+              type="date"
+              required
+              value={date}
+              aria-invalid={errors.date ? "true" : "false"}
+              onChange={(e) => {
+                setDate(e.target.value)
+                clearErrorIfValid("date", e.target.value)
+              }}
+              className={`${inputBaseClass} ${errors.date ? "border-[#B3261E]" : "border-gray-200"}`}
+            />
+            {errors.date && (
+              <p className="text-[#B3261E] text-[13px] mt-1.5">Choose a preferred date.</p>
+            )}
+          </div>
+
+          <div>
+            <label htmlFor="time" className="block font-bold text-[15px] text-gray-900 mb-1.5">
+              Preferred time<span className="text-[#B3261E] ml-0.5">*</span>
+            </label>
+            <input
+              ref={timeRef}
+              id="time"
+              name="time"
+              type="time"
+              required
+              value={time}
+              aria-invalid={errors.time ? "true" : "false"}
+              onChange={(e) => {
+                setTime(e.target.value)
+                clearErrorIfValid("time", e.target.value)
+              }}
+              className={`${inputBaseClass} ${errors.time ? "border-[#B3261E]" : "border-gray-200"}`}
+            />
+            {errors.time && (
+              <p className="text-[#B3261E] text-[13px] mt-1.5">Choose a preferred time.</p>
+            )}
+          </div>
+        </div>
+
+        {/* Message (optional) */}
+        <div className="mb-[18px]">
+          <label htmlFor="msg" className="block font-bold text-[15px] text-gray-900 mb-1.5">
+            Message <span className="font-medium text-gray-500 text-sm">(optional)</span>
+          </label>
+          <textarea
+            id="msg"
+            name="msg"
+            rows={4}
+            placeholder="Anything else you'd like us to know?"
+            value={msg}
+            onChange={(e) => setMsg(e.target.value)}
+            className={`${inputBaseClass} min-h-[96px] resize-y border-gray-200`}
+          />
+        </div>
+
+        <p className="text-sm text-gray-500 text-center mt-3.5 mb-3">
+          Your questions matter. Our care team will listen, answer your concerns, and help you choose the next step.
+        </p>
+
+        <button
+          type="submit"
+          className="w-full min-h-[54px] rounded-[14px] bg-[#25D366] hover:brightness-95 text-[#0B2A16] font-extrabold text-base flex items-center justify-center gap-2.5 cursor-pointer transition-[filter]"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="w-[22px] h-[22px] shrink-0"
+          >
+            <path d="M3 21l1.6-4.7A9 9 0 1 1 8.3 19.6L3 21z" />
+            <path
+              d="M9 10c0 2.8 2.2 5 5 5l1-1.2-2-1-.8.8c-1-.4-2-1.4-2.4-2.4l.8-.8-1-2L9 10z"
+              fill="currentColor"
+              stroke="none"
+            />
+          </svg>
+          Continue in WhatsApp
+        </button>
+
+        {/* Branch choice card (shown after form validation when no single doctorWhatsapp is specified) */}
+        {enquiryMessage && !doctorWhatsapp && (
+          <div
+            id="branch-card"
+            className="mt-4 p-4 border border-gray-200 rounded-2xl bg-[#FBF7F2]"
+          >
+            <p className="font-bold text-gray-900 mb-2.5">Choose where to send your enquiry</p>
+            <div className="grid gap-2">
+              {BRANCHES.map((branch, idx) => (
+                <button
+                  key={branch.wa}
+                  ref={idx === 0 ? branchFirstBtnRef : undefined}
+                  type="button"
+                  onClick={() => openWhatsApp(branch.wa, enquiryMessage)}
+                  className="min-h-[46px] px-4 rounded-xl border-[1.5px] border-green-700 bg-green-700 hover:bg-green-800 text-white font-bold text-[15px] cursor-pointer transition-colors"
+                >
+                  {branch.label}
+                </button>
+              ))}
             </div>
-          </CardHeader>
-          
-          <CardContent className="p-8">
-            <form onSubmit={handleSubmit} className="space-y-8">
-              {/* Personal Information Section */}
-              {activeSection === "personal" && (
-                <div className="space-y-8">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div className="space-y-2">
-                      <Label htmlFor="firstName" className="text-gray-700">First Name *</Label>
-                      <Input
-                        id="firstName"
-                        name="firstName"
-                        value={formData.firstName}
-                        onChange={handleInputChange}
-                        required
-                        className="mt-1 h-12 rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500"
-                      />
-                    </div>
-                    <div className="space-y-2">
-                      <Label htmlFor="lastName" className="text-gray-700">Last Name *</Label>
-                      <Input
-                        id="lastName"
-                        name="lastName"
-                        value={formData.lastName}
-                        onChange={handleInputChange}
-                        required
-                        className="mt-1 h-12 rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500"
-                      />
-                    </div>
-                  </div>
+            {waLink && (
+              <p className="text-[13px] text-gray-600 mt-3">
+                WhatsApp opens with the enquiry ready to send.
+                <br />
+                <a
+                  href={waLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-green-700 font-bold underline"
+                >
+                  Tap here to open WhatsApp
+                </a>
+              </p>
+            )}
+          </div>
+        )}
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div className="space-y-2">
-                      <Label htmlFor="age" className="text-gray-700">Age *</Label>
-                      <Input
-                        id="age"
-                        name="age"
-                        type="number"
-                        value={formData.age}
-                        onChange={handleInputChange}
-                        required
-                        className="mt-1 h-12 rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500"
-                      />
-                    </div>
-                    <div className="space-y-2">
-                      <Label htmlFor="gender" className="text-gray-700">Gender *</Label>
-                      <Select onValueChange={(value) => handleSelectChange("gender", value)} value={formData.gender}>
-                        <SelectTrigger className="mt-1 h-12 rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500">
-                          <SelectValue placeholder="Select gender" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="male">Male</SelectItem>
-                          <SelectItem value="female">Female</SelectItem>
-                          <SelectItem value="other">Other</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </div>
-                  </div>
+        {/* Direct WhatsApp status when doctorWhatsapp is provided */}
+        {enquiryMessage && doctorWhatsapp && waLink && (
+          <div
+            role="status"
+            className="mt-4 p-4 rounded-xl bg-[#FBF7F2] border border-green-300 text-sm text-gray-800"
+          >
+            Opening WhatsApp with your details. Send the message there to reach our team.
+            <br />
+            <a
+              href={waLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block mt-2 font-bold text-green-700 underline"
+            >
+              Tap here to open WhatsApp
+            </a>
+          </div>
+        )}
+      </form>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div className="space-y-2">
-                      <Label htmlFor="phone" className="text-gray-700">Mobile Number *</Label>
-                      <Input
-                        id="phone"
-                        name="phone"
-                        type="tel"
-                        value={formData.phone}
-                        onChange={handleInputChange}
-                        required
-                        className="mt-1 h-12 rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500"
-                      />
-                    </div>
-                    <div className="space-y-2">
-                      <Label htmlFor="emergencyContact" className="text-gray-700">WhatsApp Number *</Label>
-                      <Input
-                        id="emergencyContact"
-                        name="emergencyContact"
-                        type="tel"
-                        value={formData.emergencyContact}
-                        onChange={handleInputChange}
-                        required
-                        className="mt-1 h-12 rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500"
-                      />
-                    </div>
-                  </div>
+      <blockquote className="mt-5 py-4 px-[18px] border-l-[3px] border-green-600 bg-white rounded-r-xl text-gray-800 text-[15px] shadow-sm">
+        Taking care of yourself starts with one small step. Our team is here to listen and guide you with care.
+      </blockquote>
 
-                  <div className="space-y-2">
-                    <Label htmlFor="address" className="text-gray-700">Address</Label>
-                    <Textarea
-                      id="address"
-                      name="address"
-                      value={formData.address}
-                      onChange={handleInputChange}
-                      className="mt-1 rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500"
-                      rows={3}
-                    />
-                  </div>
-
-                  <div className="flex justify-end pt-4">
-                    <Button
-                      type="button"
-                      onClick={() => setActiveSection("appointment")}
-                      className="bg-blue-600 hover:bg-blue-700 h-12 px-6 rounded-lg font-medium flex items-center"
-                    >
-                      Continue to Appointment
-                      <ChevronRight className="ml-2 h-5 w-5" />
-                    </Button>
-                  </div>
-                </div>
-              )}
-
-              {/* Appointment Details Section */}
-              {activeSection === "appointment" && (
-                <div className="space-y-8">
-                  <div className="space-y-2">
-                    <Label htmlFor="branch" className="text-gray-700">Select Branch *</Label>
-                    <Select
-                      onValueChange={(value) => handleSelectChange("branch", value)}
-                      value={formData.branch}
-                    >
-                      <SelectTrigger className="mt-1 h-12 rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500">
-                        <SelectValue placeholder="Select branch" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {branches.map((branch) => (
-                          <SelectItem key={branch.name} value={branch.name}>
-                            {branch.name}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                  </div>
-
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div className="space-y-2">
-                      <Label htmlFor="department" className="text-gray-700">Choose Your Health Issue *</Label>
-                      <Select
-                        onValueChange={(value) => handleSelectChange("department", value)}
-                        value={formData.department}
-                      >
-                        <SelectTrigger className="mt-1 h-12 rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500">
-                          <SelectValue placeholder="Select department" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          {departments.map((dept) => (
-                            <SelectItem key={dept} value={dept}>
-                              {dept}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                    </div>
-                    <div className="space-y-2">
-                      <Label htmlFor="appointmentType" className="text-gray-700">Appointment Type *</Label>
-                      <Select
-                        onValueChange={(value) => handleSelectChange("appointmentType", value)}
-                        value={formData.appointmentType}
-                      >
-                        <SelectTrigger className="mt-1 h-12 rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500">
-                          <SelectValue placeholder="Select type" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          {appointmentTypes.map((type) => (
-                            <SelectItem key={type} value={type}>
-                              {type}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div className="space-y-2">
-                      <Label htmlFor="appointmentDate" className="text-gray-700">Appointment Date *</Label>
-                      <Input
-                        id="appointmentDate"
-                        name="appointmentDate"
-                        type="date"
-                        value={formData.appointmentDate}
-                        onChange={handleInputChange}
-                        required
-                        className="mt-1 h-12 rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500"
-                        min={new Date().toISOString().split("T")[0]}
-                      />
-                    </div>
-                    <div className="space-y-2">
-                      <Label htmlFor="appointmentTime" className="text-gray-700">Appointment Time *</Label>
-                      <Select
-                        onValueChange={(value) => handleSelectChange("appointmentTime", value)}
-                        value={formData.appointmentTime}
-                      >
-                        <SelectTrigger className="mt-1 h-12 rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500">
-                          <SelectValue placeholder="Select time" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          {timeSlots.map((time) => (
-                            <SelectItem key={time} value={time}>
-                              {time}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                    </div>
-                  </div>
-
-                  {/* File Upload */}
-                  <div className="space-y-4">
-                    <div className="space-y-2">
-                      <Label className="text-gray-700 flex items-center">
-                        <Upload className="h-5 w-5 mr-2 text-blue-600" />
-                        Upload Medical Reports (if any)
-                      </Label>
-                      <div className="border-2 border-dashed border-blue-200 rounded-xl p-6 text-center bg-blue-50/50 hover:border-blue-300 transition-colors">
-                        <div className="flex flex-col items-center justify-center space-y-2">
-                          <Upload className="w-10 h-10 text-blue-400" />
-                          <p className="text-sm text-gray-600">Drag & drop files here or</p>
-                          <input
-                            type="file"
-                            multiple
-                            accept=".pdf,.jpg,.jpeg,.png,.doc,.docx"
-                            onChange={handleFileUpload}
-                            className="hidden"
-                            id="file-upload"
-                          />
-                          <Button
-                            type="button"
-                            variant="outline"
-                            className="border-blue-300 text-blue-600 hover:bg-blue-50"
-                            onClick={() => document.getElementById("file-upload")?.click()}
-                          >
-                            Browse Files
-                          </Button>
-                          <p className="text-xs text-gray-500">Max 10MB per file</p>
-                        </div>
-                      </div>
-                    </div>
-
-                    {uploadedFiles.length > 0 && (
-                      <div className="space-y-2">
-                        <Label className="text-gray-700">Uploaded Files ({uploadedFiles.length})</Label>
-                        <div className="space-y-2">
-                          {uploadedFiles.map((file, index) => (
-                            <div key={index} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg border border-gray-200">
-                              <div className="flex items-center space-x-3">
-                                <FileText className="w-5 h-5 text-blue-600" />
-                                <div>
-                                  <p className="text-sm font-medium text-gray-800">{file.file.name}</p>
-                                  <p className="text-xs text-gray-500">{(file.file.size / 1024 / 1024).toFixed(2)} MB</p>
-                                </div>
-                              </div>
-                              <Button 
-                                type="button" 
-                                variant="ghost" 
-                                size="sm" 
-                                className="text-gray-500 hover:text-red-500"
-                                onClick={() => removeFile(index)}
-                              >
-                                <X className="w-4 h-4" />
-                              </Button>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Clinic Information */}
-                  <Alert className="border-blue-200 bg-blue-50/50 rounded-xl">
-                    <div className="flex space-x-3">
-                      <Clock className="h-5 w-5 text-blue-600 mt-0.5" />
-                      <div>
-                        <AlertTitle className="text-blue-800 font-medium">Clinic Information</AlertTitle>
-                        <AlertDescription className="text-blue-700">
-                          <p><strong>Timings:</strong> Mon-Sat: 10AM-1PM & 5PM-8:30PM</p>
-                          <p><strong>Consultation Fee:</strong> ₹200 (may vary based on treatment)</p>
-                        </AlertDescription>
-                      </div>
-                    </div>
-                  </Alert>
-
-                  <div className="flex justify-between pt-4">
-                    <Button
-                      type="button"
-                      variant="outline"
-                      className="border-gray-300 text-gray-700 hover:bg-gray-50 h-12 px-6 rounded-lg font-medium"
-                      onClick={() => setActiveSection("personal")}
-                    >
-                      Back to Personal Details
-                    </Button>
-                    <Button
-                      type="submit"
-                      className="bg-blue-600 hover:bg-blue-700 h-12 px-6 rounded-lg font-medium flex items-center"
-                      disabled={isSubmitting}
-                    >
-                      {isSubmitting ? (
-                        <>
-                          <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white mr-2"></div>
-                          Submitting...
-                        </>
-                      ) : (
-                        <>
-                          <MessageCircle className="w-5 h-5 mr-2" />
-                          Submit & Send to WhatsApp
-                        </>
-                      )}
-                    </Button>
-                  </div>
-                </div>
-              )}
-            </form>
-          </CardContent>
-        </Card>
-      </div>
+      <StaffPanel />
     </div>
   )
 }
