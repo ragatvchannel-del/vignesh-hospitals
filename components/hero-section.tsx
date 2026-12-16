@@ -90,20 +90,26 @@ export function HeroSection() {
 
             {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row gap-4">
-              <Link href="/appointment">
-                <Button size="lg" className="w-full sm:w-auto bg-green-600 hover:bg-green-700 text-white px-8 py-3">
+              <Button
+                asChild
+                size="lg"
+                className="relative z-10 w-full sm:w-auto bg-green-600 hover:bg-green-700 text-white px-8 py-3"
+              >
+                <Link href="/appointment">
                   <Calendar className="w-5 h-5 mr-2" />
                   Book Appointment
-                </Button>
-              </Link>
+                </Link>
+              </Button>
               <Button
+                asChild
                 size="lg"
                 variant="outline"
-                className="w-full sm:w-auto border-green-600 text-green-600 hover:bg-green-50 px-8 py-3"
-                onClick={() => window.open("tel:+919626361797", "_self")}
+                className="relative z-10 w-full sm:w-auto border-green-600 text-green-600 hover:bg-green-50 px-8 py-3"
               >
-                <Phone className="w-5 h-5 mr-2" />
-                Call +91 96263 61797
+                <a href="tel:+919626361797">
+                  <Phone className="w-5 h-5 mr-2" />
+                  Call +91 96263 61797
+                </a>
               </Button>
             </div>
 
