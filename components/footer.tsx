@@ -12,6 +12,7 @@ import {
   Youtube,
   MessageCircle,
 } from "lucide-react"
+import { treatmentPath } from "@/lib/treatments"
 
 export function Footer() {
   return (
@@ -23,7 +24,7 @@ export function Footer() {
           <section className="space-y-4">
             <div className="flex items-center space-x-3">
               <Image
-                src="/images/vignesh-logo.png"
+                src="/images/vignesh-logo-128.png"
                 alt="Vignesh Hospital Salem Logo"
                 width={40}
                 height={40}
@@ -98,6 +99,9 @@ export function Footer() {
               >
                 Book Appointment
               </Link>
+              <Link href="/contact" className="block text-gray-300 hover:text-emerald-400 transition-colors text-sm">
+                Contact &amp; Directions
+              </Link>
               <Link href="/gallery" className="block text-gray-300 hover:text-emerald-400 transition-colors text-sm">
                 Gallery
               </Link>
@@ -115,37 +119,37 @@ export function Footer() {
             <h3 className="font-semibold text-lg text-emerald-400">Specializations</h3>
             <nav className="space-y-2" role="navigation" aria-label="Treatment specializations">
               <Link
-                href="/treatments#respiratory"
+                href={treatmentPath("asthma")}
                 className="block text-gray-300 hover:text-emerald-400 transition-colors text-sm"
               >
                 Respiratory Disorders
               </Link>
               <Link
-                href="/treatments#joint-bone"
+                href={treatmentPath("arthritis")}
                 className="block text-gray-300 hover:text-emerald-400 transition-colors text-sm"
               >
                 Joint & Bone Disorders
               </Link>
               <Link
-                href="/treatments#skin"
+                href={treatmentPath("skin-disorders")}
                 className="block text-gray-300 hover:text-emerald-400 transition-colors text-sm"
               >
                 Skin Disorders
               </Link>
               <Link
-                href="/treatments#digestive"
+                href={treatmentPath("ulcer")}
                 className="block text-gray-300 hover:text-emerald-400 transition-colors text-sm"
               >
                 Digestive Disorders
               </Link>
               <Link
-                href="/treatments#urological"
+                href={treatmentPath("kidney-stones")}
                 className="block text-gray-300 hover:text-emerald-400 transition-colors text-sm"
               >
                 Urological Disorders
               </Link>
               <Link
-                href="/treatments#womens-health"
+                href={treatmentPath("menstrual-disorder")}
                 className="block text-gray-300 hover:text-emerald-400 transition-colors text-sm"
               >
                 Women's Health
@@ -185,7 +189,7 @@ export function Footer() {
                   </div>
                   <div className="flex items-center space-x-2 mt-1">
                     <Phone className="h-4 w-4 text-emerald-400 flex-shrink-0" aria-hidden="true" />
-                    <a href="https://wa.me/919851234547" className="hover:text-emerald-400 transition-colors">
+                    <a href="tel:+919626361797" className="hover:text-emerald-400 transition-colors">
                     +91 96263 61797 
                     </a>
                   </div>
@@ -198,7 +202,7 @@ export function Footer() {
         {/* Bottom Bar */}
         <div className="border-t border-gray-700 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
           <p className="text-gray-400 text-sm mb-4 md:mb-0">
-            © 2024 Vignesh Siddha and Homeopathy Hospital. All rights reserved.
+            © {new Date().getFullYear()} Vignesh Siddha and Homeopathy Hospital. All rights reserved.
           </p>
           <nav className="flex space-x-6" role="navigation" aria-label="Legal links">
             <Link href="/privacy" className="text-gray-400 hover:text-emerald-400 transition-colors text-sm">

@@ -15,6 +15,7 @@ import {
   NavigationMenuTrigger,
   navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu"
+import { treatmentPath } from "@/lib/treatments"
 import { cn } from "@/lib/utils"
 
 export function Header() {
@@ -48,9 +49,9 @@ export function Header() {
       {/* Main Navigation */}
       <nav className="container mx-auto px-4 h-16 flex items-center justify-between" role="navigation" aria-label="Main navigation">
         <Link href="/" className="flex items-center space-x-2" aria-label="Vignesh Hospital Salem Home">
-          <Image src="/images/vignesh-logo.png" alt="Vignesh Hospital Salem Logo" width={40} height={40} className="rounded-full" priority />
+          <Image src="/images/vignesh-logo-128.png" alt="Vignesh Hospital Salem Logo" width={40} height={40} className="rounded-full" priority />
           <div>
-            <h1 className="font-bold text-lg text-emerald-600">Vignesh Hospital</h1>
+            <div className="font-bold text-lg text-emerald-600">Vignesh Hospital</div>
             <p className="text-xs text-muted-foreground">Siddha & Homeopathy</p>
           </div>
         </Link>
@@ -113,7 +114,7 @@ export function Header() {
             <SheetContent side="right" className="w-[300px] sm:w-[400px]">
               <nav className="flex flex-col space-y-4" role="navigation" aria-label="Mobile navigation">
                 <Link href="/" className="flex items-center space-x-2 pb-4 border-b" onClick={() => setIsOpen(false)}>
-                  <Image src="/images/vignesh-logo.png" alt="Vignesh Hospital Logo" width={32} height={32} className="rounded-full" />
+                  <Image src="/images/vignesh-logo-128.png" alt="Vignesh Hospital Logo" width={32} height={32} className="rounded-full" />
                   <div>
                     <div className="font-bold text-emerald-600">Vignesh Hospital</div>
                     <div className="text-xs text-muted-foreground">Siddha & Homeopathy</div>
@@ -142,47 +143,47 @@ export function Header() {
 const treatments = [
   {
     title: "Asthma",
-    href: "/treatments",
+    href: treatmentPath("asthma"),
     description: "Herbal remedies for managing asthma symptoms effectively.",
   },
   {
     title: "Kidney Stone",
-    href: "/treatments",
-    description: "Natural treatments to dissolve and prevent kidney stones.",
+    href: treatmentPath("kidney-stones"),
+    description: "Natural care and prevention advice for kidney stones.",
   },
   {
     title: "Arthritis",
-    href: "/treatments",
+    href: treatmentPath("arthritis"),
     description: "Reduce inflammation and pain with holistic care.",
   },
   {
     title: "Piles",
-    href: "/treatments",
+    href: treatmentPath("piles"),
     description: "Painless herbal approach to managing hemorrhoids.",
   },
   {
     title: "Hair Problems",
-    href: "/treatments",
+    href: treatmentPath("hair-fall"),
     description: "Stop hair fall and promote healthy regrowth.",
   },
   {
     title: "Skin Problems",
-    href: "/treatments",
+    href: treatmentPath("skin-disorders"),
     description: "Clear skin with natural remedies for various skin issues.",
   },
   {
     title: "Menstrual Disorder",
-    href: "/treatments",
+    href: treatmentPath("menstrual-disorder"),
     description: "Restore hormonal balance for better menstrual health.",
   },
   {
     title: "Impotency / Infertility",
-    href: "/treatments",
+    href: treatmentPath("male-impotency"),
     description: "Improve fertility with Siddha and Homeo care.",
   },
   {
     title: "Nervous Weakness",
-    href: "/treatments",
+    href: treatmentPath("nervous-weakness"),
     description: "Boost nerve strength and overcome fatigue naturally.",
   },
 ]

@@ -114,7 +114,7 @@ export function AboutStory() {
                   <div className="col-span-2 relative rounded-3xl overflow-hidden shadow-2xl">
                     <Image
                       src="/images/Gallery-17-min-scaled.jpg"
-                      alt="Hospital Heritage"
+                      alt="Doctor speaking with a patient and family at Vignesh Hospital"
                       width={600}
                       height={300}
                       className="w-full h-auto"
@@ -129,8 +129,8 @@ export function AboutStory() {
                   {/* Small Images */}
                   <div className="relative rounded-2xl overflow-hidden shadow-xl">
                     <Image
-                      src="images/medices.jpg"
-                      alt="Traditional Medicine"
+                      src="/images/medices.webp"
+                      alt="Pharmacy counter at Vignesh Hospital, Salem"
                       width={400}
                       height={400}
                       className="w-full h-full"
@@ -141,7 +141,7 @@ export function AboutStory() {
                   <div className="relative rounded-2xl overflow-hidden shadow-xl">
                     <Image
                       src="/images/gener.jpg"
-                      alt="Modern Facilities"
+                      alt="Vignesh Hospital staff checking a patient's blood pressure"
                       width={300}
                       height={200}
                       className="w-full h-auto"

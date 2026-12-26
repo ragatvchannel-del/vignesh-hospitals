@@ -1,39 +1,16 @@
 import { DoctorProfile } from "@/components/doctors/doctor-profile"
-import type { Metadata } from "next"
+import { Breadcrumbs } from "@/components/breadcrumbs"
+import { JsonLd } from "@/components/json-ld"
+import { pageMetadata } from "@/lib/seo"
+import { doctorSchema } from "@/lib/structured-data"
 
-export const metadata: Metadata = {
-  title: "Dr. R. Ragavendra Balaji - BHMS, MD (Homeopathy), M.Sc Psychology",
+export const metadata = pageMetadata({
+  title: "Dr. R. Ragavendra Balaji, MD | Homeopathy Doctor in Salem",
   description:
-    "Book appointment with Dr. R. Ragavendra Balaji in Salem - 15+ years experienced Siddha & Homeopathy physician. Expert in chronic diseases, mental health, fertility treatments. BHMS, MD qualified doctor.",
-  keywords: [
-    "Dr Ragavendra Balaji appointment",
-    "Dr Ragavendra Balaji salem",
-    "BHMS doctor salem",
-    "MD homeopathy doctor salem",
-    "psychology doctor salem",
-    "chronic disease specialist salem",
-    "fertility specialist salem",
-    "mental health doctor salem",
-    "homeopathy consultation salem",
-    "siddha medicine doctor salem",
-    "experienced homeopath salem",
-    "book appointment salem doctor",
-  ],
-  openGraph: {
-    title: "Dr. R. Ragavendra Balaji - Expert Siddha & Homeopathy Physician Salem",
-    description:
-      "15+ years experienced doctor with BHMS, MD (Homeopathy), M.Sc Psychology. Specializing in chronic diseases, mental health, and fertility treatments in Salem.",
-    url: "/doctors/dr-ragavendra-balaji",
-    images: [
-      {
-        url: "/images/ragavendra-balaji.jpeg", // correct local image path
-        width: 1200,
-        height: 630,
-        alt: "Dr Ragavendra Balaji Profile Salem",
-      },
-    ],
-  },
-}
+    "Dr. R. Ragavendra Balaji, BHMS, MD (Homeopathy), M.Sc Psychology, sees patients at Vignesh Hospital, Salem. 15+ years of experience. View profile and book.",
+  path: "/doctors/dr-ragavendra-balaji",
+  image: { url: "/images/ragavendra-balaji.jpeg", alt: "Dr. R. Ragavendra Balaji, homeopathy doctor in Salem", width: 830, height: 1024 },
+})
 
 const doctorData = {
   id: "dr-ragavendra-balaji",
@@ -140,5 +117,19 @@ const doctorData = {
 }
 
 export default function DoctorProfilePage() {
-  return <DoctorProfile doctor={doctorData} />
+  return (
+    <>
+      <JsonLd data={doctorSchema(doctorData)} />
+      <div className="container mx-auto px-4 pt-6 -mb-6">
+        <Breadcrumbs
+          crumbs={[
+            { name: "Home", path: "/" },
+            { name: "Doctors", path: "/doctors" },
+            { name: doctorData.name, path: `/doctors/${doctorData.id}` },
+          ]}
+        />
+      </div>
+      <DoctorProfile doctor={doctorData} />
+    </>
+  )
 }

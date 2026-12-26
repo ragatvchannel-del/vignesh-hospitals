@@ -116,11 +116,11 @@ export function TreatmentsCTA() {
               <div className="space-y-4 mb-6">
                 <div>
                   <div className="text-sm text-gray-600 mb-1">Emergency Hotline</div>
-                  <div className="text-lg font-semibold text-gray-900">+91 98765 43210</div>
+                  <div className="text-lg font-semibold text-gray-900">+91 96263 61797</div>
                 </div>
                 <div>
                   <div className="text-sm text-gray-600 mb-1">WhatsApp</div>
-                  <div className="text-lg font-semibold text-gray-900">+91 98512 34547</div>
+                  <div className="text-lg font-semibold text-gray-900">+91 96263 61797</div>
                 </div>
                 <div>
                   <div className="text-sm text-gray-600 mb-1">Email</div>
@@ -130,7 +130,7 @@ export function TreatmentsCTA() {
 
               <div className="space-y-3 mb-6">
                 <Button asChild variant="outline" className="w-full border-green-200 text-green-700 hover:bg-green-50">
-                  <Link href="https://wa.me/+919851234547">
+                  <Link href="https://wa.me/919626361797">
                     <MessageCircle className="h-4 w-4 mr-2" />
                     WhatsApp Chat
                   </Link>

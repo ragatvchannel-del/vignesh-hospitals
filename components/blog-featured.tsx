@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button"
 import { Calendar, Clock, User, ArrowRight, TrendingUp } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
+import { blogPath } from "@/lib/blog-slugs"
 
 export function BlogFeatured() {
   const featuredPost = {
@@ -91,7 +92,7 @@ export function BlogFeatured() {
 
           {/* CTA Button */}
           <Button asChild size="lg" className="bg-green-600 hover:bg-green-700 w-fit">
-            <Link href={`/blog/${featuredPost.id}`}>
+            <Link href={blogPath(featuredPost.id)}>
               Read Full Article
               <ArrowRight className="h-5 w-5 ml-2" />
             </Link>

@@ -40,11 +40,11 @@ export function HeroSection() {
             {/* Main Heading */}
             <div className="space-y-4">
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 leading-tight">
-                Traditional Healing
-                <span className="block text-green-600">Modern Care</span>
+                Siddha &amp; Homeopathy
+                <span className="block text-green-600">Hospital in Salem</span>
               </h1>
               <p className="text-xl text-gray-600 leading-relaxed max-w-2xl">
-                Trusted by generations in Salem, Vignesh Multi Speciality Hospital offers expert care in Siddha and Homeopathy medicine.
+                Traditional healing, modern care. Trusted by generations in Salem, Vignesh Multi Speciality Hospital offers expert care in Siddha and Homeopathy medicine.
               </p>
             </div>
 
@@ -157,8 +157,9 @@ export function HeroSection() {
             <div className="relative z-10">
               <div className="bg-gradient-to-br from-green-400 to-blue-500 rounded-3xl p-8 shadow-2xl">
                 <Image
-                  src="/images/care.jpg"
-                  alt="Dr. R. Ragavendra Balaji - Vignesh Hospital"
+                  src="/images/care.webp"
+                  alt="Doctor consulting a patient at Vignesh Hospital, Salem"
+                  priority
                   width={700}
                   height={600}
                   className="rounded-2xl shadow-lg"

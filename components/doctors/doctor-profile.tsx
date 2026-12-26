@@ -20,6 +20,7 @@ import {
   MessageCircle,
 } from "lucide-react"
 import Image from "next/image"
+import Link from "next/link"
 
 interface DoctorData {
   id: string
@@ -62,12 +63,6 @@ interface DoctorProfileProps {
 }
 
 export function DoctorProfile({ doctor }: DoctorProfileProps) {
-  const scrollToAppointment = () => {
-    document.getElementById("appointment-form")?.scrollIntoView({
-      behavior: "smooth",
-    })
-  }
-
   const contactWhatsApp = () => {
     const message = `Hello Dr. ${doctor.name}, I would like to inquire about a consultation.`
     const whatsappUrl = `https://wa.me/919626361797?text=${encodeURIComponent(message)}`
@@ -87,7 +82,7 @@ export function DoctorProfile({ doctor }: DoctorProfileProps) {
                     <div className="relative">
                       <Image
                         src={doctor.image || "/placeholder.svg"}
-                        alt={doctor.name}
+                        alt={`${doctor.name}, ${doctor.specialization} in Salem`}
                         width={120}
                         height={120}
                         className="rounded-full border-4 border-white shadow-lg"
@@ -119,13 +114,11 @@ export function DoctorProfile({ doctor }: DoctorProfileProps) {
                   </div>
 
                   <div className="flex flex-wrap gap-3">
-                    <Button
-                      onClick={scrollToAppointment}
-                      size="lg"
-                      className="bg-white text-green-600 hover:bg-gray-100"
-                    >
-                      <Calendar className="h-5 w-5 mr-2" />
-                      Book Appointment
+                    <Button asChild size="lg" className="bg-white text-green-600 hover:bg-gray-100">
+                      <Link href="/appointment">
+                        <Calendar className="h-5 w-5 mr-2" />
+                        Book Appointment
+                      </Link>
                     </Button>
                     <Button
                       onClick={contactWhatsApp}

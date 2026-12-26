@@ -22,6 +22,7 @@ import {
   Activity,
 } from "lucide-react"
 import Link from "next/link"
+import { treatmentPath } from "@/lib/treatments"
 
 export function TreatmentsGrid() {
   const [selectedTreatment, setSelectedTreatment] = useState<any>(null)
@@ -329,7 +330,7 @@ export function TreatmentsGrid() {
                   </Badge>
                 </div>
                 <CardTitle className="text-xl font-bold text-gray-900 group-hover:text-green-600 transition-colors">
-                  {treatment.title}
+                  <Link href={treatmentPath(treatment.id)}>{treatment.title}</Link>
                 </CardTitle>
               </CardHeader>
 
@@ -469,11 +470,12 @@ export function TreatmentsGrid() {
                 <Link href="/appointment">Schedule Consultation</Link>
               </Button>
               <Button
+                asChild
                 variant="outline"
                 size="lg"
                 className="border-green-200 text-green-700 hover:bg-green-50 bg-transparent"
               >
-                <Link href="tel:+919851234547">Call for Guidance</Link>
+                <Link href="tel:+919626361797">Call for Guidance</Link>
               </Button>
             </div>
           </div>

@@ -1,20 +1,15 @@
-import type { Metadata } from "next"
+import { pageMetadata } from "@/lib/seo"
 import { FileText, AlertTriangle, Shield, Scale, Clock, Phone } from "lucide-react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import WhatsAppPopup from "@/components/WhatsAppPopup"
 
-export const metadata: Metadata = {
-  title: "Terms and Conditions - Vignesh Hospital",
-  description: "Terms and conditions governing the use of Vignesh Hospital's website and services",
-  keywords: [
-    "Vignesh Hospital terms",
-    "website terms and conditions",
-    "hospital website policies",
-    "medical website terms",
-    "healthcare terms of use"
-  ],
-}
+export const metadata = pageMetadata({
+  title: "Terms and Conditions | Vignesh Hospital Salem",
+  description:
+    "Terms and conditions for using the Vignesh Hospital website and its services, including appointments, online information and your responsibilities.",
+  path: "/terms",
+})
 
 export default function TermsAndConditionsPage() {
   return (
@@ -144,7 +139,7 @@ export default function TermsAndConditionsPage() {
               </CardHeader>
               <CardContent className="space-y-4">
                 <p className="text-gray-700">
-                  Please read our <a href="/privacy-policy" className="text-blue-600 hover:underline">Privacy Policy</a>.
+                  Please read our <a href="/privacy" className="text-blue-600 hover:underline">Privacy Policy</a>.
                 </p>
               </CardContent>
             </Card>

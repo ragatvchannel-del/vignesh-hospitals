@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Clock, User, ArrowRight, Search, Grid, List } from "lucide-react"
 import Link from "next/link"
+import { blogPath } from "@/lib/blog-slugs"
 import Image from "next/image"
 import { Input } from "@/components/ui/input"
 
@@ -69,18 +70,6 @@ const blogPosts = [
     date: "2024-01-03",
     readTime: "15 min read",
     tags: ["Mental Health", "Stress Management"],
-  },
-  {
-    id: "7",
-    title: "Diabetes Management Through Traditional Medicine",
-    excerpt:
-      "Natural approaches to managing diabetes using Siddha medicine principles, dietary guidelines, and lifestyle modifications.",
-    image: "/images/blogsimages/Diabetes Management Through Traditional Medicine.jpeg",
-    category: "Chronic Conditions",
-    author: "Dr. R. Ragavendra Balaji",
-    date: "2024-01-01",
-    readTime: "9 min read",
-    tags: ["Diabetes", "Blood Sugar"],
   },
 ]
 
@@ -216,7 +205,7 @@ export function BlogGrid() {
                 </div>
 
                 <Link
-                  href={`/blog/${post.id}`}
+                  href={blogPath(post.id)}
                   className="inline-flex items-center gap-2 text-green-600 hover:text-green-700 font-medium group/link"
                 >
                   Read More
@@ -268,7 +257,7 @@ export function BlogGrid() {
                       ))}
                     </div>
                     <Link
-                      href={`/blog/${post.id}`}
+                      href={blogPath(post.id)}
                       className="inline-flex items-center gap-2 text-green-600 hover:text-green-700 font-medium group/link"
                     >
                       Read More

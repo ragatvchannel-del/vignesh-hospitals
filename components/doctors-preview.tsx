@@ -64,7 +64,7 @@ export function DoctorsPreview() {
                   <div className="relative inline-block mb-4">
                     <Image
                       src={doctor.image || "/placeholder.svg"}
-                      alt={doctor.name}
+                      alt={`${doctor.name}, Vignesh Hospital Salem`}
                       width={120}
                       height={120}
                       className="rounded-full mx-auto border-4 border-white shadow-lg"

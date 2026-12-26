@@ -1,12 +1,7 @@
-import React from 'react'
-import ReturnRefundPolicyPage from './ReturnRefundPolicyPage'
+import ReturnRefundPolicyPage, { refundsMetadata } from "./ReturnRefundPolicyPage"
 
-function page() {
-  return (
-    <div>
-        <ReturnRefundPolicyPage />
-    </div>
-  )
+export const metadata = refundsMetadata
+
+export default function RefundsPage() {
+  return <ReturnRefundPolicyPage />
 }
-
-export default page

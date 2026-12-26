@@ -1,47 +1,29 @@
 import type { MetadataRoute } from "next"
+import { blogPosts } from "@/lib/blog-posts"
+import { blogPath } from "@/lib/blog-slugs"
+import { absoluteUrl } from "@/lib/seo"
+import { treatments } from "@/lib/treatments"
+
+// /store and /gallery are left out while they show placeholder content (they are also noindex).
+const pages = [
+  "/",
+  "/about",
+  "/treatments",
+  "/doctors",
+  "/doctors/dr-ragavendra-balaji",
+  "/doctors/dr-p-ravi",
+  "/blog",
+  "/contact",
+  "/appointment",
+  "/privacy",
+  "/terms",
+  "/refunds",
+]
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://vigneshospital.com"
-
-  // Static pages
-  const staticPages = [
-    "",
-    "/about",
-    "/doctors",
-    "/treatments",
-    "/gallery",
-    "/blog",
-    "/contact",
-    "/appointment",
-    "/store",
+  return [
+    ...pages.map((path) => ({ url: absoluteUrl(path) })),
+    ...treatments.map(({ slug }) => ({ url: absoluteUrl(`/treatments/${slug}`) })),
+    ...Object.values(blogPosts).map((post) => ({ url: absoluteUrl(blogPath(post.id)), lastModified: post.date })),
   ]
-
-  // Blog posts
-  const blogPosts = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"]
-
-  // Doctor pages
-  const doctorPages = ["/doctors/dr-ragavendra-balaji"]
-
-  const staticRoutes = staticPages.map((route) => ({
-    url: `${baseUrl}${route}`,
-    lastModified: new Date(),
-    changeFrequency: route === "" ? ("daily" as const) : ("weekly" as const),
-    priority: route === "" ? 1 : 0.8,
-  }))
-
-  const blogRoutes = blogPosts.map((id) => ({
-    url: `${baseUrl}/blog/${id}`,
-    lastModified: new Date(),
-    changeFrequency: "monthly" as const,
-    priority: 0.6,
-  }))
-
-  const doctorRoutes = doctorPages.map((route) => ({
-    url: `${baseUrl}${route}`,
-    lastModified: new Date(),
-    changeFrequency: "monthly" as const,
-    priority: 0.7,
-  }))
-
-  return [...staticRoutes, ...blogRoutes, ...doctorRoutes]
 }

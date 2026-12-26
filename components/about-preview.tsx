@@ -70,7 +70,7 @@ export function AboutPreview() {
           <div className="relative">
             <Image
               src="/images/gener.jpg"
-              alt="Hospital Interior"
+              alt="Vignesh Hospital staff checking a patient's blood pressure"
               width={800}
               height={600}
               className="rounded-2xl shadow-xl"

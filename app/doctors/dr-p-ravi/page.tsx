@@ -1,39 +1,16 @@
 import { DoctorProfile } from "@/components/doctors/doctor-profile"
-import type { Metadata } from "next"
+import { Breadcrumbs } from "@/components/breadcrumbs"
+import { JsonLd } from "@/components/json-ld"
+import { pageMetadata } from "@/lib/seo"
+import { doctorSchema } from "@/lib/structured-data"
 
-export const metadata: Metadata = {
-  title: "Dr. P. Ravi - BSMS, DSMO (Retired) | Fifth-Generation Siddha Practitioner",
+export const metadata = pageMetadata({
+  title: "Dr. P. Ravi, BSMS | Siddha Doctor in Salem",
   description:
-    "Book appointment with Dr. P. Ravi in Salem - Founder of Vignesh Siddha Hospital with 40+ years experience. Fifth-generation Siddha practitioner, former District Siddha Medical Officer for Salem & Namakkal.",
-  keywords: [
-    "Dr P Ravi appointment",
-    "Dr P Ravi salem",
-    "BSMS doctor salem",
-    "Siddha doctor salem",
-    "Vignesh Siddha Hospital",
-    "District Siddha Medical Officer",
-    "traditional siddha practitioner",
-    "experienced siddha doctor",
-    "siddha medicine specialist",
-    "book appointment siddha doctor",
-    "fifth-generation siddha doctor",
-    "salem siddha hospital",
-  ],
-  openGraph: {
-    title: "Dr. P. Ravi - Fifth-Generation Siddha Practitioner | Salem",
-    description:
-      "Founder of Vignesh Siddha Hospital with 40+ years experience. BSMS, former District Siddha Medical Officer for Salem & Namakkal districts.",
-    url: "/doctors/dr-p-ravi",
-    images: [
-      {
-        url: "/images/dad.jpeg",
-        width: 1200,
-        height: 630,
-        alt: "Dr P Ravi Profile Salem",
-      },
-    ],
-  },
-}
+    "Dr. P. Ravi, BSMS, is the founder of Vignesh Siddha Hospital, Salem, and a former District Siddha Medical Officer with 40+ years of experience. Book a visit.",
+  path: "/doctors/dr-p-ravi",
+  image: { url: "/images/dad.jpeg", alt: "Dr. P. Ravi, Siddha doctor in Salem", width: 1113, height: 1600 },
+})
 
 const doctorData = {
   id: "dr-p-ravi",
@@ -45,7 +22,7 @@ const doctorData = {
   clinic: "Vignesh Siddha Hospital",
   consultationFee: "₹200",
   whatsappNumber: "+919626361797",
-  image: "/images/p-ravi.jpeg",
+  image: "/images/dad.jpeg",
   rating: 4.9,
   totalPatients: "50,000+",
   successRate: "98%",
@@ -107,7 +84,7 @@ const doctorData = {
   ],
   clinicDetails: {
     name: "Vignesh Siddha Hospital",
-    address: "123 Main Street, Salem, Tamil Nadu 636001",
+    address: "No 220/135, 2nd Agraharam, Salem - 636001, Tamil Nadu",
     timings: {
       weekdays: "Monday to Saturday: 8:00 AM - 1:00 PM, 3:00 PM - 7:00 PM",
       sunday: "Sunday: Emergency Only (Prior Appointment)",
@@ -141,5 +118,19 @@ const doctorData = {
 }
 
 export default function DoctorProfilePage() {
-  return <DoctorProfile doctor={doctorData} />
+  return (
+    <>
+      <JsonLd data={doctorSchema(doctorData)} />
+      <div className="container mx-auto px-4 pt-6 -mb-6">
+        <Breadcrumbs
+          crumbs={[
+            { name: "Home", path: "/" },
+            { name: "Doctors", path: "/doctors" },
+            { name: doctorData.name, path: `/doctors/${doctorData.id}` },
+          ]}
+        />
+      </div>
+      <DoctorProfile doctor={doctorData} />
+    </>
+  )
 }

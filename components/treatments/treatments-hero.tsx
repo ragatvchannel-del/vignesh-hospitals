@@ -41,9 +41,8 @@ export function TreatmentsHero() {
               </Badge>
 
               <h1 className="text-4xl lg:text-6xl font-bold text-white leading-tight">
-                <span className="block">Complete</span>
-                <span className="block text-yellow-300">Root-Cause</span>
-                <span className="block text-2xl lg:text-3xl font-normal text-white/90 mt-2">Based Treatments</span>
+                <span className="block">Siddha &amp; Homeopathy</span>{" "}
+                <span className="block text-yellow-300">Treatments in Salem</span>
               </h1>
 
               <p className="text-xl text-white/90 leading-relaxed max-w-2xl">
@@ -93,8 +92,8 @@ export function TreatmentsHero() {
             <div className="relative">
               <div className="relative z-10 rounded-3xl overflow-hidden shadow-2xl">
                 <Image
-                  src="/images/hall.png"
-                  alt="Traditional Medicine Treatment"
+                  src="/images/hall.webp"
+                  alt="Patients in the waiting hall at Vignesh Hospital, Salem"
                   width={500}
                   height={600}
                   className="w-full h-auto"

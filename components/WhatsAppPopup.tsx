@@ -25,7 +25,7 @@ export default function FloatingActionButton() {
           >
             <Image
               src="/images/appoiment.png"
-              alt="Help"
+              alt="Book an appointment"
               width={50}
               height={50}
               className="rounded-full"
@@ -39,7 +39,7 @@ export default function FloatingActionButton() {
           >
             <Image
               src="/images/shopping.jpeg"
-              alt="Shop"
+              alt="Visit our herbal shop"
               width={50}
               height={50}
               className="rounded-full"
@@ -54,7 +54,7 @@ export default function FloatingActionButton() {
           >
             <Image
               src="/images/whatsapp.jpeg"
-              alt="WhatsApp"
+              alt="Chat with us on WhatsApp"
               width={50}
               height={50}
               className="rounded-full"
@@ -71,7 +71,7 @@ export default function FloatingActionButton() {
       >
         <Image
           src="/images/bell.png"
-          alt="Toggle"
+          alt=""
           width={40}
           height={40}
           className="rounded-full"

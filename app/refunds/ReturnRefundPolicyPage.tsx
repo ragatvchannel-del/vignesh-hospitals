@@ -1,23 +1,15 @@
-import type { Metadata } from "next"
+import { pageMetadata } from "@/lib/seo"
 import { Shield, Package, RefreshCw, Gift, Mail, Phone } from "lucide-react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import WhatsAppPopup from "@/components/WhatsAppPopup"
 
-export const metadata: Metadata = {
-  title: "Return & Refund Policy - Vignesh Hospital | Salem",
+export const refundsMetadata = pageMetadata({
+  title: "Return & Refund Policy | Vignesh Hospital Salem",
   description:
-    "Review Vignesh Hospital's return and refund policy for purchases. Learn about cancellation rights, return conditions, and refund procedures for our products and services.",
-  keywords: [
-    "vignesh hospital return policy",
-    "hospital refund policy Salem",
-    "medical purchase returns",
-    "healthcare product refunds",
-    "hospital cancellation policy",
-    "medical goods returns",
-    "vignesh hospital terms",
-  ],
-}
+    "Return, refund and cancellation policy for products and services bought from Vignesh Hospital, Salem, including conditions and how to make a request.",
+  path: "/refunds",
+})
 
 export default function ReturnRefundPolicyPage() {
   return (

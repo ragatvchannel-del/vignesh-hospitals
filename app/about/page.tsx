@@ -2,36 +2,15 @@ import { AboutHero } from "@/components/about/about-hero"
 import { AboutStory } from "@/components/about/about-story"
 import { AboutTimeline } from "@/components/about/about-timeline"
 import { AboutStats } from "@/components/about/about-stats"
-import type { Metadata } from "next"
+import { pageMetadata } from "@/lib/seo"
 import WhatsAppPopup from "@/components/WhatsAppPopup"
 
-export const metadata: Metadata = {
-  title: "About Us - Three Generations of Healing Excellence",
+export const metadata = pageMetadata({
+  title: "About Vignesh Hospital | Siddha & Homeopathy Since 1995",
   description:
-    "Discover Vignesh Hospital's 29-year legacy of traditional medicine excellence in Salem. Three generations of trusted Siddha and Homeopathy care since 1995. Meet our experienced medical team.",
-  keywords: [
-    "about vignesh hospital salem",
-    "hospital history salem",
-    "traditional medicine legacy",
-    "siddha homeopathy experience",
-    "medical team salem",
-    "hospital establishment 1995",
-  ],
-  openGraph: {
-    title: "About Vignesh Hospital Salem - 29 Years of Traditional Medicine Excellence",
-    description:
-      "Three generations of trusted Siddha and Homeopathy care in Salem since 1995. Learn about our medical legacy and commitment to natural healing.",
-    url: "/about",
-    images: [
-      {
-        url: "/images/vignesh-logo.png",
-        width: 1200,
-        height: 630,
-        alt: "About Vignesh Hospital Salem",
-      },
-    ],
-  },
-}
+    "Learn about Vignesh Hospital in Salem, a family-run Siddha and Homeopathy hospital founded in 1995: our story, our values and the milestones along the way.",
+  path: "/about",
+})
 
 export default function AboutPage() {
   return (

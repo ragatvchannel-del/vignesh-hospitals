@@ -2,12 +2,14 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import Link from "next/link"
+import { treatmentPath } from "@/lib/treatments"
 import { Stethoscope, Bone, Sparkles, BabyIcon as Kidney, Heart, Shield, User, MoreHorizontal, Gem, CircleDotDashed, Scissors, Droplets, Activity } from "lucide-react"
 
 export function TreatmentsPreview() {
   const treatments = [
     {
       icon: Stethoscope,
+      id: "asthma",
       title: "Asthma allergy",
       description: "Natural respiratory care with proven Siddha remedies",
       duration: "3-6 months",
@@ -15,6 +17,7 @@ export function TreatmentsPreview() {
     },
     {
       icon: Gem,
+      id: "kidney-stones",
       title: "Kidney Stone",
       description: "Non-invasive stone dissolution therapy",
       duration: "1-3 months",
@@ -22,6 +25,7 @@ export function TreatmentsPreview() {
     },
     {
       icon: Bone,
+      id: "arthritis",
       title: "Arthritis",
       description: "Joint pain relief through traditional herbal treatments",
       duration: "4-8 months",
@@ -29,6 +33,7 @@ export function TreatmentsPreview() {
     },
     {
       icon: CircleDotDashed,
+      id: "piles",
       title: "Piles",
       description: "Gentle treatment without surgical intervention",
       duration: "2-4 months",
@@ -36,6 +41,7 @@ export function TreatmentsPreview() {
     },
     {
       icon: Scissors,
+      id: "hair-fall",
       title: "Hair Problems",
       description: "Restore hair growth with herbal treatments",
       duration: "3-6 months",
@@ -43,6 +49,7 @@ export function TreatmentsPreview() {
     },
     {
       icon: Sparkles,
+      id: "skin-disorders",
       title: "Skin Problems",
       description: "Holistic skin care for lasting results",
       duration: "2-4 months",
@@ -50,6 +57,7 @@ export function TreatmentsPreview() {
     },
     {
       icon: Droplets,
+      id: "menstrual-disorder",
       title: "Menstrual Disorder",
       description: "Natural hormonal balance and cycle regulation",
       duration: "3-6 months",
@@ -57,6 +65,7 @@ export function TreatmentsPreview() {
     },
     {
       icon: MoreHorizontal,
+      id: "male-impotency",
       title: "Impotency/Infertility",
       description: "Confidential treatment with proven results",
       duration: "4-8 months",
@@ -85,7 +94,11 @@ export function TreatmentsPreview() {
                 <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-3 group-hover:bg-green-600 transition-colors">
                   <treatment.icon className="h-6 w-6 text-green-600 group-hover:text-white transition-colors" />
                 </div>
-                <CardTitle className="text-lg font-semibold text-gray-900">{treatment.title}</CardTitle>
+                <CardTitle className="text-lg font-semibold text-gray-900">
+                  <Link href={treatmentPath(treatment.id)} className="hover:text-green-700 hover:underline">
+                    {treatment.title}
+                  </Link>
+                </CardTitle>
               </CardHeader>
               <CardContent className="pt-0">
                 <p className="text-gray-600 text-sm mb-4">{treatment.description}</p>

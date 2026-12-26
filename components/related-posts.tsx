@@ -4,6 +4,7 @@ import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Clock, User, ArrowRight } from "lucide-react"
 import Link from "next/link"
+import { blogPath } from "@/lib/blog-slugs"
 import Image from "next/image"
 
 const allPosts = [
@@ -13,7 +14,7 @@ const allPosts = [
     excerpt: "Discover time-tested Siddha medicine approaches to combat seasonal allergies without side effects.",
     image: "/images/blogsimages/Natural Remedies for Seasonal Allergies Ancient Wisdom for Modern Problems in indian Style.jpeg",
     category: "Natural Remedies",
-    author: "Dr. Vignesh Kumar",
+    author: "Dr. R. Ragavendra Balaji",
     date: "2024-01-15",
     readTime: "8 min read",
   },
@@ -43,7 +44,7 @@ const allPosts = [
     excerpt: "Holistic approaches to arthritis management combining Siddha medicine and lifestyle modifications.",
     image: "/images/blogsimages/Managing Arthritis Pain Naturally A Comprehensive Guide.jpeg",
     category: "Traditional Medicine",
-    author: "Dr. Vignesh Kumar",
+    author: "Dr. R. Ragavendra Balaji",
     date: "2024-01-08",
     readTime: "10 min read",
   },
@@ -136,7 +137,7 @@ export function RelatedPosts({ currentPostId }: RelatedPostsProps) {
               <p className="text-gray-600 text-sm mb-3 line-clamp-2">{post.excerpt}</p>
 
               <Link
-                href={`/blog/${post.id}`}
+                href={blogPath(post.id)}
                 className="inline-flex items-center gap-1 text-green-600 hover:text-green-700 font-medium text-sm group/link"
               >
                 Read More

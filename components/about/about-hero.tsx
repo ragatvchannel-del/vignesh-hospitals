@@ -44,12 +44,12 @@ export function AboutHero() {
               </Badge>
 
               <h1 className="text-5xl lg:text-7xl font-bold text-white leading-tight">
-                <span className="block">Healing</span>
+                <span className="block">Vignesh Hospital</span>{" "}
                 <span className="block bg-gradient-to-r from-green-400 to-blue-400 bg-clip-text text-transparent">
-                  Excellence
-                </span>
+                  Salem
+                </span>{" "}
                 <span className="block text-3xl lg:text-4xl font-normal text-gray-300 mt-2">
-                  Passed Down Through Generations
+                  Healing Excellence Passed Down Through Generations
                 </span>
               </h1>
 
@@ -101,8 +101,8 @@ export function AboutHero() {
               {/* Main Image */}
               <div className="relative z-10 rounded-3xl overflow-hidden shadow-2xl">
                 <Image
-                  src="/images/care.jpg"
-                  alt="Vignesh Hospital Heritage"
+                  src="/images/care.webp"
+                  alt="Doctor consulting a patient at Vignesh Hospital, Salem"
                   width={500}
                   height={600}
                   className="w-full h-auto"

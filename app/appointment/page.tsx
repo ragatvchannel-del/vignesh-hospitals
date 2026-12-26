@@ -1,39 +1,14 @@
 import { AppointmentForm } from "@/components/appointment-form"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Clock, MapPin, Phone, Calendar } from 'lucide-react'
-import type { Metadata } from "next"
+import { pageMetadata } from "@/lib/seo"
 
-export const metadata: Metadata = {
-  title: "Book Appointment - Online Consultation Booking",
+export const metadata = pageMetadata({
+  title: "Book a Doctor Appointment in Salem | Vignesh Hospital",
   description:
-    "Book your appointment online with Dr. R. Ragavendra Balaji at Vignesh Hospital Salem. Easy online booking for Siddha and Homeopathy consultation. Available Mon-Sat with flexible timings.",
-  keywords: [
-    "book appointment salem",
-    "online appointment booking salem",
-    "homeopathy appointment salem",
-    "siddha medicine appointment salem",
-    "Dr Ragavendra Balaji appointment",
-    "consultation booking salem",
-    "medical appointment salem",
-    "hospital appointment salem",
-    "online consultation salem",
-    "book doctor appointment salem",
-  ],
-  openGraph: {
-    title: "Book Appointment - Vignesh Hospital Salem Online Booking",
-    description:
-      "Easy online appointment booking with experienced Siddha & Homeopathy physicians. Book your consultation today for natural healing treatments.",
-    url: "/appointment",
-    images: [
-      {
-        url: "/images/vignesh-logo.png",
-        width: 1200,
-        height: 630,
-        alt: "Book Appointment Vignesh Hospital Salem",
-      },
-    ],
-  },
-}
+    "Book a Siddha or Homeopathy consultation at Vignesh Hospital, Salem. Fill in a short form, choose your branch and send your request on WhatsApp.",
+  path: "/appointment",
+})
 
 export default function AppointmentPage() {
   return (

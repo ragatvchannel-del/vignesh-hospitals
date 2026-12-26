@@ -57,7 +57,7 @@ export function GalleryCTA() {
             <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
               <Phone className="w-8 h-8 text-white mx-auto mb-3" />
               <h3 className="font-semibold text-white mb-2">Call Us</h3>
-              <p className="text-white/80">+91 98765 43210</p>
+              <p className="text-white/80">+91 96263 61797</p>
             </div>
             <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
               <MapPin className="w-8 h-8 text-white mx-auto mb-3" />

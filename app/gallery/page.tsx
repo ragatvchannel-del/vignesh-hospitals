@@ -1,41 +1,14 @@
-"use client"
+import { pageMetadata } from "@/lib/seo"
+import GalleryPageClient from "./GalleryPageClient"
 
-import { useState } from "react"
-import { GalleryHero } from "@/components/gallery/gallery-hero"
-import { GalleryCategories } from "@/components/gallery/gallery-categories"
-import { GalleryGrid } from "@/components/gallery/gallery-grid"
-import { GalleryTestimonials } from "@/components/gallery/gallery-testimonials"
-import { GalleryCTA } from "@/components/gallery/gallery-cta"
-import WhatsAppPopup from "@/components/WhatsAppPopup"
+// noindex: the gallery still shows placeholder images. Remove it once real photos are added.
+export const metadata = pageMetadata({
+  title: "Hospital Photo Gallery | Vignesh Hospital Salem",
+  description: "Photos of Vignesh Hospital, Salem: consultation rooms, waiting area, pharmacy and our team.",
+  path: "/gallery",
+  noindex: true,
+})
 
 export default function GalleryPage() {
-  const [activeCategory, setActiveCategory] = useState("all")
-
-  const handleCategoryChange = (category: string) => {
-    setActiveCategory(category)
-  }
-
-  return (
-    <article className="min-h-screen">
-      <header>
-        <GalleryHero />
-      </header>
-      <WhatsAppPopup />
-      <nav aria-label="Gallery categories">
-        <GalleryCategories activeCategory={activeCategory} onCategoryChange={handleCategoryChange} />
-      </nav>
-      
-      <section aria-label="Photo gallery">
-        <GalleryGrid activeCategory={activeCategory} />
-      </section>
-      
-      <section aria-label="Gallery testimonials">
-        <GalleryTestimonials />
-      </section>
-      
-      <section aria-label="Gallery call to action">
-        <GalleryCTA />
-      </section>
-    </article>
-  )
+  return <GalleryPageClient />
 }

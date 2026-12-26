@@ -4,13 +4,15 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter }
 import { Badge } from "@/components/ui/badge"
 import { Calendar, MapPin, Phone, Star, Award, Users, Clock, Stethoscope, BookOpen, GraduationCap } from 'lucide-react'
 import Image from "next/image"
-import type { Metadata } from "next"
+import { pageMetadata } from "@/lib/seo"
 import WhatsAppPopup from "@/components/WhatsAppPopup"
 
-export const metadata: Metadata = {
-  title: "Our Expert Physicians - Vignesh Hospital",
-  description: "Meet our team of highly qualified Siddha and Homeopathy specialists with decades of combined experience in traditional medicine.",
-}
+export const metadata = pageMetadata({
+  title: "Siddha & Homeopathy Doctors in Salem | Vignesh Hospital",
+  description:
+    "Meet the doctors at Vignesh Hospital, Salem: Dr. P. Ravi (BSMS) and Dr. R. Ragavendra Balaji (BHMS, MD Homeopathy, M.Sc Psychology). View profiles and book.",
+  path: "/doctors",
+})
 
 const doctors = [
   {
@@ -35,7 +37,7 @@ const doctors = [
     about: "Fifth-generation Siddha practitioner with 40+ years experience. Founder of Vignesh Siddha Hospital and former District Siddha Medical Officer.",
     clinic: {
       name: "Vignesh Siddha Hospital",
-      address: "No 220/135, 2nd Agrahara,Salem - 636001, Tamil Nadu"
+      address: "No 220/135, 2nd Agraharam, Salem - 636001, Tamil Nadu"
     }
   },
   {
@@ -60,7 +62,7 @@ const doctors = [
     about: "Specializes in treating chronic conditions with a holistic approach, combining traditional wisdom with modern diagnostic methods.",
     clinic: {
       name: "Vignesh Hospital",
-      address: "No 220/135, 2nd Agrahara,Salem - 636001, Tamil Nadu",
+      address: "No 220/135, 2nd Agraharam, Salem - 636001, Tamil Nadu",
     }
   }
 ]
@@ -77,7 +79,7 @@ export default function DoctorsPage() {
               Our Medical Experts
             </Badge>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
-              Meet Our <span className="text-green-300">Expert Physicians</span>
+              Meet Our <span className="text-green-300">Siddha &amp; Homeopathy Doctors</span> in Salem
             </h1>
             <p className="text-lg md:text-xl text-blue-100 max-w-3xl mx-auto mb-8">
               Combining decades of traditional healing wisdom with modern medical expertise
@@ -133,7 +135,7 @@ export default function DoctorsPage() {
                   <div className="relative w-full md:w-1/3 h-64 md:h-auto">
                     <Image
                       src={doctor.image}
-                      alt={doctor.name}
+                      alt={`${doctor.name}, ${doctor.designation}, Vignesh Hospital Salem`}
                       fill
                       className="object-cover"
                       sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
@@ -232,7 +234,7 @@ export default function DoctorsPage() {
                   <MapPin className="w-5 h-5 text-blue-500 mr-2" />
                   Location
                 </h4>
-                <p className="text-gray-600">No 220/135, 2nd Agrahara,Salem - 636001, Tamil Nadu</p>
+                <p className="text-gray-600">No 220/135, 2nd Agraharam, Salem - 636001, Tamil Nadu</p>
               </div>
               <div>
                 <h4 className="font-semibold text-gray-900 mb-2 flex items-center">

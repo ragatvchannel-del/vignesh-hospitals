@@ -1,24 +1,15 @@
-import type { Metadata } from "next"
+import { pageMetadata } from "@/lib/seo"
 import { Shield, Lock, Eye, Database, Phone, Mail, FileText, AlertTriangle } from "lucide-react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import WhatsAppPopup from "@/components/WhatsAppPopup"
 
-export const metadata: Metadata = {
-  title: "Privacy Policy - Vignesh Hospital | Medical Data Protection",
+export const metadata = pageMetadata({
+  title: "Privacy Policy | Vignesh Hospital Salem",
   description:
-    "Learn how Vignesh Hospital protects your personal and medical information. Our comprehensive privacy policy covers data collection, usage, security measures, and your rights regarding medical privacy.",
-  keywords: [
-    "vignesh hospital privacy policy",
-    "medical data protection",
-    "patient privacy rights",
-    "healthcare data security",
-    "medical information confidentiality",
-    "HIPAA compliance",
-    "patient data protection",
-    "medical privacy salem",
-  ],
-}
+    "How Vignesh Hospital, Salem collects, uses and protects your personal and medical information, and the choices and rights you have.",
+  path: "/privacy",
+})
 
 export default function PrivacyPolicyPage() {
   return (

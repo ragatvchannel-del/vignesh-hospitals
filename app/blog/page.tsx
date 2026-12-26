@@ -3,42 +3,15 @@ import { BlogGrid } from "@/components/blog-grid"
 import { BlogSidebar } from "@/components/blog-sidebar"
 import { BlogCategories } from "@/components/blog-categories"
 import { BlogFeatured } from "@/components/blog-featured"
-import type { Metadata } from "next"
+import { pageMetadata } from "@/lib/seo"
 import WhatsAppPopup from "@/components/WhatsAppPopup"
 
-export const metadata: Metadata = {
-  title: "Health Blog - Expert Tips & Traditional Medicine Insights",
+export const metadata = pageMetadata({
+  title: "Health Blog: Siddha & Homeopathy Tips | Vignesh Hospital",
   description:
-    "Read expert health tips, traditional medicine insights, and wellness advice from experienced Siddha and Homeopathy doctors at Vignesh Hospital Salem. Natural healing guidance and health education.",
-  keywords: [
-    "health blog salem",
-    "siddha medicine blog",
-    "homeopathy blog salem",
-    "traditional medicine tips",
-    "natural healing blog",
-    "health tips salem",
-    "wellness blog salem",
-    "herbal medicine blog",
-    "chronic disease tips",
-    "natural remedies blog",
-    "health education salem",
-    "medical blog salem",
-  ],
-  openGraph: {
-    title: "Health Blog - Traditional Medicine Insights | Vignesh Hospital Salem",
-    description:
-      "Expert health tips and traditional medicine insights from experienced Siddha and Homeopathy doctors. Natural healing guidance and wellness advice.",
-    url: "/blog",
-    images: [
-      {
-        url: "/images/vignesh-logo.png",
-        width: 1200,
-        height: 630,
-        alt: "Health Blog Vignesh Hospital Salem",
-      },
-    ],
-  },
-}
+    "Health articles from the Siddha and Homeopathy doctors at Vignesh Hospital, Salem, on allergies, digestion, immunity, arthritis, women's health and stress.",
+  path: "/blog",
+})
 
 export default function BlogPage() {
   return (

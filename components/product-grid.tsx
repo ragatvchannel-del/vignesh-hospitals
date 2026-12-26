@@ -4,9 +4,8 @@ import { useState } from "react"
 import { Card, CardContent } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
-import { Star, ShoppingCart, Heart, Eye } from "lucide-react"
+import { Star, ShoppingCart, Heart } from "lucide-react"
 import Image from "next/image"
-import Link from "next/link"
 
 export function ProductGrid() {
   const [cart, setCart] = useState<string[]>([])
@@ -183,11 +182,6 @@ export function ProductGrid() {
                   >
                     <ShoppingCart className="h-4 w-4 mr-2" />
                     {product.inStock ? "Add to Cart" : "Out of Stock"}
-                  </Button>
-                  <Button variant="outline" size="sm" asChild>
-                    <Link href={`/store/product/${product.id}`}>
-                      <Eye className="h-4 w-4" />
-                    </Link>
                   </Button>
                 </div>
               </div>

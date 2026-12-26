@@ -79,7 +79,7 @@ export function AboutCTA() {
                       size="lg"
                       className="border-green-200 text-green-700 hover:bg-green-50 flex-1"
                     >
-                      <Link href="tel:+919876543210">
+                      <Link href="tel:+919626361797">
                         <Phone className="h-5 w-5 mr-2" />
                         Call Now
                       </Link>
@@ -124,7 +124,7 @@ export function AboutCTA() {
               <div className="space-y-4 mb-6">
                 <div>
                   <div className="text-sm text-gray-600 mb-1">Emergency Hotline</div>
-                  <div className="text-lg font-semibold text-gray-900">+91 98765 43210</div>
+                  <div className="text-lg font-semibold text-gray-900">+91 96263 61797</div>
                 </div>
                 <div>
                   <div className="text-sm text-gray-600 mb-1">Email</div>
@@ -142,7 +142,7 @@ export function AboutCTA() {
 
               <div className="space-y-3">
                 <Button asChild variant="outline" className="w-full border-green-200 text-green-700 hover:bg-green-50">
-                  <Link href="https://wa.me/919876543210">
+                  <Link href="https://wa.me/919626361797">
                     <MessageCircle className="h-4 w-4 mr-2" />
                     WhatsApp Chat
                   </Link>
