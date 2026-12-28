@@ -35,8 +35,8 @@ export function TreatmentsGrid() {
       category: "Respiratory",
       shortDescription: "Breathing difficulty, wheezing, tight chest, and chronic cough.",
       fullDescription:
-        "Asthma is a chronic respiratory condition that affects millions worldwide. Our Siddha approach focuses on strengthening the respiratory system naturally while addressing the root causes of inflammation and hypersensitivity.",
-      approach: "Natural bronchodilators, immune system balancing herbs, and personalized homeopathic formulas.",
+        "Asthma is a chronic respiratory condition that affects millions worldwide. Our Siddha approach looks at your triggers, history and general health before a plan is suggested. Do not stop a prescribed inhaler without your doctor's advice.",
+      approach: "Siddha herbal formulations or homeopathic medicines, breathing exercises and advice on triggers.",
       symptoms: ["Shortness of breath", "Wheezing sounds", "Chest tightness", "Chronic cough", "Fatigue"],
       duration: "3-6 months",
       color: "from-blue-500 to-cyan-500",
@@ -48,11 +48,6 @@ export function TreatmentsGrid() {
         "Breathing exercises and lifestyle guidance",
         "Regular monitoring and adjustments",
       ],
-      testimonial: {
-        name: "Rajesh Kumar",
-        text: "After 15 years of asthma, I'm now completely inhaler-free thanks to Dr. Vignesh's treatment.",
-        rating: 5,
-      },
     },
     {
       id: "kidney-stones",
@@ -61,24 +56,19 @@ export function TreatmentsGrid() {
       category: "Urological",
       shortDescription: "Pain in abdomen, painful urination, blood in urine.",
       fullDescription:
-        "Kidney stones can cause severe pain and complications. Our natural approach helps dissolve stones and prevents recurrence without invasive procedures.",
-      approach: "Herbal formulations that break down stones, along with hydration therapy.",
+        "Kidney stones can cause severe pain and complications. The size and position of the stone guide what care is suitable, and some stones need hospital procedures.",
+      approach: "Individually selected medicines where suitable, with fluid intake and diet advice.",
       symptoms: ["Severe abdominal pain", "Painful urination", "Blood in urine", "Nausea", "Frequent urination"],
       duration: "1-3 months",
       color: "from-teal-500 to-cyan-500",
       bgColor: "bg-teal-50",
       iconColor: "text-teal-600",
       treatmentSteps: [
-        "Ultrasound assessment",
-        "Stone-dissolving herbal medicines",
+        "Review of symptoms and ultrasound report",
+        "Individually selected medicines",
         "Hydration therapy protocol",
         "Prevention guidelines",
       ],
-      testimonial: {
-        name: "Arun Kumar",
-        text: "Avoided surgery completely. The stones dissolved naturally with their herbal treatment.",
-        rating: 5,
-      },
     },
     {
       id: "arthritis",
@@ -87,7 +77,7 @@ export function TreatmentsGrid() {
       category: "Joint & Bone",
       shortDescription: "Joint pain, stiffness, inflammation, especially in knees, elbows, and spine.",
       fullDescription:
-        "Arthritis causes joint inflammation and pain that can severely impact daily life. Our traditional approach combines anti-inflammatory herbs with lifestyle modifications for long-lasting relief.",
+        "Arthritis causes joint inflammation and pain that can severely impact daily life. Our traditional approach combines anti-inflammatory herbs with lifestyle modifications.",
       approach: "Anti-inflammatory Siddha herbs, lifestyle modification, pain-relief massage oils.",
       symptoms: ["Joint pain", "Morning stiffness", "Swelling", "Reduced mobility", "Muscle weakness"],
       duration: "4-8 months",
@@ -100,11 +90,6 @@ export function TreatmentsGrid() {
         "Therapeutic massage oils",
         "Diet and exercise recommendations",
       ],
-      testimonial: {
-        name: "Murugan S",
-        text: "I was unable to walk properly due to severe joint pain. Now I'm completely pain-free and active again.",
-        rating: 5,
-      },
     },
     {
       id: "piles",
@@ -113,7 +98,7 @@ export function TreatmentsGrid() {
       category: "Digestive",
       shortDescription: "Pain, swelling, and bleeding during bowel movements.",
       fullDescription:
-        "Piles can be extremely uncomfortable and embarrassing. Our gentle, non-surgical approach provides relief and prevents recurrence.",
+        "Piles can be extremely uncomfortable and embarrassing. Consultations are private, and care includes diet changes to ease constipation and straining.",
       approach: "Internal medicine, dietary regulation, external herbal applications.",
       symptoms: ["Rectal bleeding", "Pain during bowel movements", "Swelling", "Itching", "Discomfort"],
       duration: "2-4 months",
@@ -122,7 +107,7 @@ export function TreatmentsGrid() {
       iconColor: "text-red-600",
       treatmentSteps: [
         "Gentle examination and assessment",
-        "Internal healing medicines",
+        "Individually selected internal medicines",
         "External herbal applications",
         "Dietary and lifestyle changes",
       ],
@@ -147,11 +132,6 @@ export function TreatmentsGrid() {
         "Internal blood purifying medicines",
         "Nutritional guidance",
       ],
-      testimonial: {
-        name: "Suresh Kumar",
-        text: "My hair fall stopped completely and new hair growth is visible within 3 months.",
-        rating: 5,
-      },
     },
     {
       id: "skin-disorders",
@@ -160,7 +140,7 @@ export function TreatmentsGrid() {
       category: "Skin Health",
       shortDescription: "Psoriasis, eczema, acne, rashes, discoloration, allergies.",
       fullDescription:
-        "Skin disorders often reflect internal imbalances. Our holistic approach treats both internal causes and external symptoms for clear, healthy skin.",
+        "Skin disorders often reflect internal imbalances. Our doctors examine the skin and ask about triggers, diet and medical history before planning care.",
       approach: "Internal detox using herbal mixtures and topical natural applications.",
       symptoms: ["Skin rashes", "Itching", "Discoloration", "Dry patches", "Acne breakouts"],
       duration: "2-4 months",
@@ -182,7 +162,7 @@ export function TreatmentsGrid() {
       shortDescription: "PCOD, irregular periods, heavy bleeding, painful periods, hormonal imbalance.",
       fullDescription:
         "Menstrual disorders can significantly impact a woman's quality of life. Our approach addresses hormonal balance, reproductive health, and overall wellness through natural methods.",
-      approach: "Hormonal balancing herbs, uterine tonics, and stress management techniques.",
+      approach: "Individually selected medicines, with support for diet, exercise and stress management.",
       symptoms: ["Irregular periods", "Heavy bleeding", "Painful periods", "PCOD/PCOS", "Mood swings"],
       duration: "4-8 months",
       color: "from-rose-500 to-pink-500",
@@ -190,15 +170,10 @@ export function TreatmentsGrid() {
       iconColor: "text-rose-600",
       treatmentSteps: [
         "Comprehensive hormonal assessment",
-        "Hormonal balancing medicines",
-        "Uterine cleansing therapy",
+        "Individually selected medicines",
+        "Regular follow-up",
         "Lifestyle and dietary guidance",
       ],
-      testimonial: {
-        name: "Kavitha Reddy",
-        text: "My PCOD is completely under control and my periods are regular now.",
-        rating: 5,
-      },
     },
     {
       id: "male-impotency",
@@ -220,11 +195,6 @@ export function TreatmentsGrid() {
         "Stress management techniques",
         "Lifestyle optimization",
       ],
-      testimonial: {
-        name: "Anonymous Patient",
-        text: "Completely confidential treatment with excellent results. My confidence is restored.",
-        rating: 5,
-      },
     },
     {
       id: "nervous-weakness",
@@ -233,8 +203,8 @@ export function TreatmentsGrid() {
       category: "Neurological",
       shortDescription: "Mental fatigue, memory loss, anxiety, depression, stress-related disorders.",
       fullDescription:
-        "Nervous weakness affects mental clarity and emotional well-being. Our approach strengthens the nervous system naturally while addressing underlying stress factors.",
-      approach: "Nerve-strengthening herbs, stress management, and mental wellness therapies.",
+        "Nervous weakness affects mental clarity and emotional well-being. Our approach covers both physical and emotional health, including underlying stress.",
+      approach: "Individually selected medicines, stress management and meditation.",
       symptoms: ["Mental fatigue", "Memory problems", "Anxiety", "Depression", "Concentration issues"],
       duration: "3-6 months",
       color: "from-purple-500 to-indigo-500",
@@ -242,15 +212,10 @@ export function TreatmentsGrid() {
       iconColor: "text-purple-600",
       treatmentSteps: [
         "Mental health assessment",
-        "Nerve-strengthening medicines",
+        "Individually selected medicines",
         "Stress management techniques",
         "Meditation and lifestyle guidance",
       ],
-      testimonial: {
-        name: "Ramesh Patel",
-        text: "My anxiety and mental fatigue are completely gone. I feel mentally strong and focused now.",
-        rating: 5,
-      },
     },
     {
       id: "ulcer",
@@ -259,8 +224,8 @@ export function TreatmentsGrid() {
       category: "Digestive",
       shortDescription: "Stomach pain, acidity, gastritis, peptic ulcers, digestive disorders.",
       fullDescription:
-        "Ulcers can cause severe discomfort and affect daily life. Our natural approach heals ulcers from within while preventing recurrence through dietary and lifestyle modifications.",
-      approach: "Ulcer-healing herbs, digestive tonics, and dietary regulation.",
+        "Ulcers can cause severe discomfort and affect daily life. Our doctors review your symptoms and reports, and advise on diet and daily habits.",
+      approach: "Individually selected medicines, digestive support and a diet plan.",
       symptoms: ["Stomach pain", "Burning sensation", "Acidity", "Nausea", "Loss of appetite"],
       duration: "2-4 months",
       color: "from-green-500 to-teal-500",
@@ -268,15 +233,10 @@ export function TreatmentsGrid() {
       iconColor: "text-green-600",
       treatmentSteps: [
         "Digestive system assessment",
-        "Ulcer-healing herbal medicines",
-        "Digestive fire enhancement",
+        "Individually selected medicines",
+        "Diet plan",
         "Dietary and lifestyle modifications",
       ],
-      testimonial: {
-        name: "Lakshmi Devi",
-        text: "My chronic ulcer problem is completely healed. No more stomach pain or acidity issues.",
-        rating: 5,
-      },
     },
   ]
 
@@ -392,18 +352,6 @@ export function TreatmentsGrid() {
                                   ))}
                                 </ol>
                               </div>
-
-                              {selectedTreatment.testimonial && (
-                                <div className="bg-green-50 p-4 rounded-lg">
-                                  <h3 className="font-semibold text-gray-900 mb-3">Patient Success Story</h3>
-                                  <blockquote className="text-gray-600 italic mb-2">
-                                    "{selectedTreatment.testimonial.text}"
-                                  </blockquote>
-                                  <cite className="text-green-600 font-medium">
-                                    — {selectedTreatment.testimonial.name}
-                                  </cite>
-                                </div>
-                              )}
 
                               <div className="flex space-x-2">
                                 <Button asChild className="flex-1 bg-green-600 hover:bg-green-700">

@@ -144,7 +144,7 @@ const treatments = [
   {
     title: "Asthma",
     href: treatmentPath("asthma"),
-    description: "Herbal remedies for managing asthma symptoms effectively.",
+    description: "Care and trigger advice for asthma symptoms.",
   },
   {
     title: "Kidney Stone",
@@ -154,27 +154,27 @@ const treatments = [
   {
     title: "Arthritis",
     href: treatmentPath("arthritis"),
-    description: "Reduce inflammation and pain with holistic care.",
+    description: "Holistic care for joint pain and stiffness.",
   },
   {
     title: "Piles",
     href: treatmentPath("piles"),
-    description: "Painless herbal approach to managing hemorrhoids.",
+    description: "Private consultation for piles (hemorrhoids).",
   },
   {
     title: "Hair Problems",
     href: treatmentPath("hair-fall"),
-    description: "Stop hair fall and promote healthy regrowth.",
+    description: "Care for hair fall, dandruff and scalp problems.",
   },
   {
     title: "Skin Problems",
     href: treatmentPath("skin-disorders"),
-    description: "Clear skin with natural remedies for various skin issues.",
+    description: "Care for eczema, psoriasis, acne and allergies.",
   },
   {
     title: "Menstrual Disorder",
     href: treatmentPath("menstrual-disorder"),
-    description: "Restore hormonal balance for better menstrual health.",
+    description: "Care for PCOD and irregular or painful periods.",
   },
   {
     title: "Erectile Dysfunction",
@@ -184,12 +184,12 @@ const treatments = [
   {
     title: "Infertility",
     href: treatmentPath("male-impotency"),
-    description: "Improve fertility with Siddha and Homeo care.",
+    description: "Confidential fertility consultation for couples.",
   },
   {
     title: "Nervous Weakness",
     href: treatmentPath("nervous-weakness"),
-    description: "Boost nerve strength and overcome fatigue naturally.",
+    description: "Care for stress, anxiety and mental fatigue.",
   },
 ]
 

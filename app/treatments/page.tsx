@@ -1,7 +1,7 @@
 import { TreatmentsHero } from "@/components/treatments/treatments-hero"
 import { TreatmentsGrid } from "@/components/treatments/treatments-grid"
 import { TreatmentsVideo } from "@/components/treatments/treatments-video"
-import { TreatmentsTestimonials } from "@/components/treatments/treatments-testimonials"
+import { GoogleReviews } from "@/components/google-reviews"
 import { TreatmentsCTA } from "@/components/treatments/treatments-cta"
 import { pageMetadata } from "@/lib/seo"
 
@@ -31,8 +31,8 @@ export default function TreatmentsPage() {
         <TreatmentsVideo />
       </section>
       
-      <section aria-label="Patient testimonials for treatments">
-        <TreatmentsTestimonials />
+      <section aria-label="Google reviews">
+        <GoogleReviews />
       </section>
       
       <section aria-label="Book treatment consultation">

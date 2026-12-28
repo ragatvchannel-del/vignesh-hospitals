@@ -94,7 +94,7 @@ export function TreatmentsVideo() {
                     </li>
                     <li className="flex items-start">
                       <div className="w-2 h-2 bg-green-600 rounded-full mt-2 mr-3"></div>
-                      <span className="text-gray-600">Success stories from our 15+ years of healing</span>
+                      <span className="text-gray-600">What to expect at a consultation</span>
                     </li>
                   </ul>
                 </div>

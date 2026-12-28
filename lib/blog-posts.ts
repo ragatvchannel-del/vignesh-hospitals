@@ -463,15 +463,6 @@ export const blogPosts: Record<string, BlogPostData> = {
           <li>Skin problems or allergies</li>
         </ul>
 
-        <h2>Success Stories</h2>
-        <p>Over our 29 years of practice, we've helped thousands of patients strengthen their immunity naturally. Many report:</p>
-        <ul>
-          <li>Improved energy and vitality</li>
-          <li>Better sleep quality</li>
-          <li>Enhanced mental clarity</li>
-          <li>Reduced dependence on antibiotics</li>
-        </ul>
-
         <p>Remember, building strong immunity is a gradual process that requires consistency and patience. Start implementing these traditional practices today to enjoy better health throughout the winter season and beyond.</p>
 
         <p>At Vignesh Hospital, we offer personalized immunity-boosting protocols based on your individual constitution and health needs. Contact us to develop a customized winter wellness plan for you and your family.</p>
@@ -731,7 +722,7 @@ export const blogPosts: Record<string, BlogPostData> = {
         <p>Contact us today to begin your journey toward natural arthritis management and improved joint health.</p>
       `,
       excerpt:
-        "Holistic approaches to arthritis management combining Siddha medicine, lifestyle modifications, and dietary changes. Real patient success stories included.",
+        "Holistic approaches to arthritis management combining Siddha medicine, lifestyle modifications, and dietary changes.",
       image: "/images/blogsimages/Managing Arthritis Pain Naturally A Comprehensive Guide.jpeg",
       category: "Traditional Medicine",
       author: "Dr. R. Ragavendra Balaji",

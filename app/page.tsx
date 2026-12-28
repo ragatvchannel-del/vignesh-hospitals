@@ -2,7 +2,7 @@ import { HeroSection } from "@/components/hero-section"
 import { AboutPreview } from "@/components/about-preview"
 import { TreatmentsPreview } from "@/components/treatments-preview"
 import { DoctorsPreview } from "@/components/doctors-preview"
-import { TestimonialsPreview } from "@/components/testimonials-preview"
+import { GoogleReviews } from "@/components/google-reviews"
 import { StatsSection } from "@/components/stats-section"
 import { CTASection } from "@/components/cta-section"
 import { BranchList } from "@/components/branch-list"
@@ -43,8 +43,8 @@ export default function HomePage() {
         <DoctorsPreview />
       </section>
       
-      <section aria-label="Patient testimonials">
-        <TestimonialsPreview />
+      <section aria-label="Google reviews">
+        <GoogleReviews />
       </section>
       
       <div className="bg-gray-50 py-16">
