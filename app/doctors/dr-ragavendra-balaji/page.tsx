@@ -23,7 +23,6 @@ const doctorData = {
   consultationFee: "₹200",
   whatsappNumber: "+919626361797",
   image: "/images/ragavendra-balaji.jpeg", // ✅ fixed image path
-  rating: 4.8,
   totalPatients: "10,000+",
   qualifications: [
     {

@@ -128,7 +128,7 @@ export function AboutCTA() {
                 </div>
                 <div>
                   <div className="text-sm text-gray-600 mb-1">Email</div>
-                  <div className="text-lg font-semibold text-gray-900">info@vigneshhospital.com</div>
+                  <div className="text-lg font-semibold text-gray-900">vigneshospital@gmail.com</div>
                 </div>
                 <div>
                   <div className="text-sm text-gray-600 mb-1">Address</div>

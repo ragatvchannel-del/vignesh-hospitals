@@ -460,3 +460,45 @@
 .pulse-ring {
   animation: pulse-ring 1.25s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
 }
+
+
+/* Google reviews: slow right-to-left row (see components/google-reviews.tsx) */
+@keyframes reviews-scroll {
+  to {
+    /* one of the 4 copies */
+    transform: translateX(-25%);
+  }
+}
+
+.reviews-viewport {
+  overflow: hidden;
+}
+
+.reviews-track {
+  display: flex;
+  width: max-content;
+  animation: reviews-scroll 45s linear infinite;
+}
+
+.reviews-copy {
+  display: flex;
+}
+
+.reviews-viewport:hover .reviews-track {
+  animation-play-state: paused;
+}
+
+/* No movement for people who ask for less motion: they can swipe the row instead. */
+@media (prefers-reduced-motion: reduce) {
+  .reviews-viewport {
+    overflow-x: auto;
+  }
+
+  .reviews-track {
+    animation: none;
+  }
+
+  .reviews-copy[aria-hidden] {
+    display: none;
+  }
+}

@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from "react"
 import { Card, CardContent } from "@/components/ui/card"
 import { TrendingUp, Users, Award, Clock, Heart, Star, Shield, Leaf } from "lucide-react"
+import { googleRating } from "@/lib/google-reviews"
 
 export function AboutStats() {
   const [isVisible, setIsVisible] = useState(false)
@@ -101,8 +102,8 @@ export function AboutStats() {
     },
     {
       icon: Star,
-      title: "5-Star Patient Rating",
-      description: "Consistently rated excellent by patients",
+      title: `${googleRating.score} Rating on Google`,
+      description: `From ${googleRating.count} patient reviews`,
     },
     {
       icon: Shield,

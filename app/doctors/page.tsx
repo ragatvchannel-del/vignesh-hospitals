@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Calendar, MapPin, Phone, Star, Award, Users, Clock, Stethoscope, BookOpen, GraduationCap } from 'lucide-react'
+import { googleRating } from "@/lib/google-reviews"
 import Image from "next/image"
 import { pageMetadata } from "@/lib/seo"
 import WhatsAppPopup from "@/components/WhatsAppPopup"
@@ -29,7 +30,6 @@ const doctors = [
       "Geriatric Care"
     ],
     image: "/images/dad.jpeg",
-    rating: 4.9,
     patients: "50,000+",
     consultationFee: "₹200",
     availability: "Mon-Sat: 8AM-1PM, 3PM-7PM",
@@ -54,7 +54,6 @@ const doctors = [
       "Respiratory Issues",
     ],
     image: "/images/ragavendra-balaji.jpeg",
-    rating: 4.8,
     patients: "10,000+",
     consultationFee: "₹200",
     availability: "Mon-Sat: 10AM-1PM, 5PM-8:30PM",
@@ -105,8 +104,8 @@ export default function DoctorsPage() {
             </div>
             <div className="bg-white rounded-lg shadow-md p-6 text-center border border-gray-100">
               <Star className="w-10 h-10 text-yellow-500 mx-auto mb-3" />
-              <h3 className="text-3xl font-bold text-gray-900">4.8+</h3>
-              <p className="text-gray-600">Average Rating</p>
+              <h3 className="text-3xl font-bold text-gray-900">{googleRating.score}</h3>
+              <p className="text-gray-600">Google Rating</p>
             </div>
             <div className="bg-white rounded-lg shadow-md p-6 text-center border border-gray-100">
               <GraduationCap className="w-10 h-10 text-green-600 mx-auto mb-3" />
@@ -187,10 +186,6 @@ export default function DoctorsPage() {
                       </div>
 
                       <div className="flex space-x-4 pt-2">
-                        <div className="flex items-center">
-                          <Star className="w-4 h-4 text-yellow-500 mr-1" />
-                          <span className="font-medium">{doctor.rating}</span>
-                        </div>
                         <div className="flex items-center">
                           <Users className="w-4 h-4 text-blue-500 mr-1" />
                           <span className="font-medium">{doctor.patients}</span>

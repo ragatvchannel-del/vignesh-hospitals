@@ -23,7 +23,6 @@ const doctorData = {
   consultationFee: "₹200",
   whatsappNumber: "+919626361797",
   image: "/images/dad.jpeg",
-  rating: 4.9,
   totalPatients: "50,000+",
   qualifications: [
     {

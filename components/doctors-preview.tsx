@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { Star, Award, MessageCircle, Clock } from "lucide-react"
+import { Award, MessageCircle, Clock } from "lucide-react"
 import Link from "next/link"
 import Image from "next/image"
 
@@ -13,7 +13,6 @@ export function DoctorsPreview() {
       specialization: "BHMS, MD (Homeopathy), M.Sc Psychology",
       experience: "15+ Years",
       image: "/images/ragavendra-balaji.jpeg",
-      rating: 4.9,
       patients: "5000+ Treated",
       highlights: [
         "BHMS Graduate 2010",
@@ -28,7 +27,6 @@ export function DoctorsPreview() {
       specialization: "District siddha medical officer (retaired)",
       experience: "40+ Years",
       image: "/images/dad.jpeg",
-      rating: 5.0,
       patients: "8000+ Treated",
       highlights: [
         "BSMS Graduate 1981",
@@ -79,10 +77,6 @@ export function DoctorsPreview() {
                   <p className="text-gray-600 text-sm mb-3">{doctor.specialization}</p>
 
                   <div className="flex items-center justify-center space-x-4 mb-4">
-                    <div className="flex items-center space-x-1">
-                      <Star className="h-4 w-4 text-yellow-400 fill-current" />
-                      <span className="text-sm font-medium">{doctor.rating}</span>
-                    </div>
                     <div className="flex items-center space-x-1">
                       <MessageCircle className="h-4 w-4 text-blue-500" />
                       <span className="text-sm">{doctor.patients}</span>

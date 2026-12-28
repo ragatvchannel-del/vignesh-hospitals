@@ -6,7 +6,6 @@ import { Button } from "@/components/ui/button"
 import {
   MapPin,
   Clock,
-  Star,
   Users,
   Award,
   Phone,
@@ -33,7 +32,6 @@ interface DoctorData {
   consultationFee: string
   whatsappNumber: string
   image: string
-  rating: number
   totalPatients: string
   qualifications: Array<{
     degree: string
@@ -105,10 +103,6 @@ export function DoctorProfile({ doctor }: DoctorProfileProps) {
                     <div className="flex items-center space-x-2">
                       <MapPin className="h-5 w-5" />
                       <span>{doctor.location}</span>
-                    </div>
-                    <div className="flex items-center space-x-2">
-                      <Star className="h-5 w-5 text-yellow-300" />
-                      <span>{doctor.rating}/5 Rating</span>
                     </div>
                   </div>
 

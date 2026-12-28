@@ -116,7 +116,6 @@ export function TreatmentsVideo() {
                         BHMS, MD (Homeopathy), M.Sc Psychology
                       </p>
                       <div className="grid grid-cols-2 gap-2 text-sm text-gray-700 mb-2">
-                        <div>🌟 <strong>4.9</strong> Rating</div>
                         <div>👨‍⚕️ <strong>5000+</strong> Treated</div>
                       </div>
                     </div>

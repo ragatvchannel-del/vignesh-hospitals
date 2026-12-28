@@ -2,7 +2,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { Calendar, TrendingUp, User, Mail } from "lucide-react"
+import { Calendar, TrendingUp, Mail } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
 
@@ -53,21 +53,6 @@ export function BlogSidebar() {
     "Seasonal Care",
     "Lifestyle",
     "Wellness",
-  ]
-
-  const recentComments = [
-    {
-      author: "Priya S.",
-      comment: "This article helped me understand my condition better...",
-      post: "Managing Arthritis Naturally",
-      date: "2 days ago",
-    },
-    {
-      author: "Rajesh K.",
-      comment: "Thank you for sharing these natural remedies...",
-      post: "Winter Wellness Tips",
-      date: "3 days ago",
-    },
   ]
 
   return (
@@ -168,28 +153,6 @@ export function BlogSidebar() {
               </Badge>
             ))}
           </div>
-        </CardContent>
-      </Card>
-
-      {/* Recent Comments */}
-      <Card className="border-none shadow-lg">
-        <CardHeader>
-          <CardTitle className="flex items-center space-x-2">
-            <User className="h-5 w-5 text-green-600" />
-            <span>Recent Comments</span>
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          {recentComments.map((comment, index) => (
-            <div key={index} className="space-y-2">
-              <div className="flex items-center justify-between">
-                <span className="text-sm font-medium text-gray-900">{comment.author}</span>
-                <span className="text-xs text-gray-500">{comment.date}</span>
-              </div>
-              <p className="text-sm text-gray-600 line-clamp-2">"{comment.comment}"</p>
-              <p className="text-xs text-green-600 font-medium">on {comment.post}</p>
-            </div>
-          ))}
         </CardContent>
       </Card>
 
