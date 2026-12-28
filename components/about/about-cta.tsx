@@ -165,7 +165,7 @@ export function AboutCTA() {
         </div>
 
         {/* Trust Indicators */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-center text-white">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-center text-white">
           <div>
             <div className="text-3xl font-bold mb-2">29+ Years</div>
             <div className="text-white/80">Trusted Legacy</div>
@@ -173,10 +173,6 @@ export function AboutCTA() {
           <div>
             <div className="text-3xl font-bold mb-2">10,000+</div>
             <div className="text-white/80">Happy Patients</div>
-          </div>
-          <div>
-            <div className="text-3xl font-bold mb-2">95%</div>
-            <div className="text-white/80">Success Rate</div>
           </div>
         </div>
       </div>

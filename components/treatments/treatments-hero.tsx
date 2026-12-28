@@ -108,8 +108,8 @@ export function TreatmentsHero() {
                     <Award className="h-6 w-6 text-green-600" />
                   </div>
                   <div>
-                    <div className="font-bold text-gray-900">95% Success Rate</div>
-                    <div className="text-sm text-gray-600">In Chronic Diseases</div>
+                    <div className="font-bold text-gray-900">Since 1995</div>
+                    <div className="text-sm text-gray-600">Siddha &amp; Homeopathy care</div>
                   </div>
                 </div>
               </div>

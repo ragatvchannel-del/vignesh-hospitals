@@ -1,27 +1,8 @@
+import { branches, mapUrl, type Branch } from "@/lib/branches"
+import type { Faq } from "@/lib/faqs"
 import { SITE_NAME, SITE_URL, absoluteUrl } from "@/lib/seo"
 
 const HOSPITAL_ID = `${SITE_URL}/#hospital`
-
-// Keep in step with the branches shown on the contact page.
-const branches = [
-  {
-    name: "Vignesh Hospital - 2nd Agraharam (Main Branch)",
-    street: "No 220/135, 2nd Agraharam",
-    postalCode: "636001",
-    telephone: "+919487161797",
-  },
-  {
-    name: "Vignesh Hospital - Junction",
-    street: "Opposite Police Station, above Siva Coffee Bar, Junction",
-    telephone: "+919616213713",
-  },
-  {
-    name: "Ruthra Clinic (Unit of Vignesh Hospital)",
-    street: "1st Floor, GV Complex, near Sarathy Hotel, Thiruvagoundanur Bypass",
-    postalCode: "636005",
-    telephone: "+919682926829",
-  },
-]
 
 const postalAddress = (street: string, postalCode?: string) => ({
   "@type": "PostalAddress",
@@ -30,6 +11,12 @@ const postalAddress = (street: string, postalCode?: string) => ({
   addressRegion: "Tamil Nadu",
   ...(postalCode ? { postalCode } : {}),
   addressCountry: "IN",
+})
+
+const location = (branch: Branch) => ({
+  address: postalAddress(branch.street, branch.postalCode),
+  geo: { "@type": "GeoCoordinates", latitude: branch.latitude, longitude: branch.longitude },
+  hasMap: mapUrl(branch),
 })
 
 export const hospitalSchema = {
@@ -46,8 +33,11 @@ export const hospitalSchema = {
       telephone: "+919626361797",
       email: "vigneshospital@gmail.com",
       foundingDate: "1995",
-      address: postalAddress(branches[0].street, branches[0].postalCode),
-      areaServed: { "@type": "City", name: "Salem" },
+      ...location(branches[0]),
+      areaServed: [
+        { "@type": "City", name: "Salem" },
+        { "@type": "AdministrativeArea", name: "Salem district, Tamil Nadu" },
+      ],
       knowsAbout: ["Siddha medicine", "Homeopathy"],
       sameAs: [
         "https://www.facebook.com/vigneshhospital",
@@ -56,11 +46,12 @@ export const hospitalSchema = {
       ],
       department: branches.map((branch) => ({
         "@type": "MedicalClinic",
+        "@id": `${SITE_URL}/#${branch.id}`,
         name: branch.name,
         url: absoluteUrl("/contact"),
         image: absoluteUrl("/images/og-image.jpg"),
         telephone: branch.telephone,
-        address: postalAddress(branch.street, branch.postalCode),
+        ...location(branch),
       })),
     },
     {
@@ -88,6 +79,16 @@ export const breadcrumbSchema = (crumbs: Crumb[]) => ({
     position: index + 1,
     name: crumb.name,
     item: absoluteUrl(crumb.path),
+  })),
+})
+
+export const faqSchema = (faqs: Faq[]) => ({
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map(({ question, answer }) => ({
+    "@type": "Question",
+    name: question,
+    acceptedAnswer: { "@type": "Answer", text: answer },
   })),
 })
 

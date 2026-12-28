@@ -1,5 +1,7 @@
 // Content for the individual /treatments/<slug> pages.
 // Wording is deliberately free of cure promises and success rates. Have a doctor review any change.
+import { erectileDysfunctionFaqs, type Faq } from "@/lib/faqs"
+
 export interface Treatment {
   /** Matches the card id in components/treatments/treatments-grid.tsx */
   id: string
@@ -10,10 +12,13 @@ export interface Treatment {
   description: string
   intro: string
   symptoms: string[]
+  /** Replaces the default "Our Siddha and Homeopathy approach" heading */
+  approachHeading?: string
   approach: string
   steps: string[]
   seekCare: string
   relatedPostId?: string
+  faqs?: Faq[]
 }
 
 export const treatments: Treatment[] = [
@@ -194,6 +199,38 @@ export const treatments: Treatment[] = [
     ],
     seekCare:
       "Erectile difficulties can be an early sign of diabetes or heart disease, so a general check-up is sensible. Couples who have tried for a year (six months if the woman is over 35) should have a fertility evaluation.",
+  },
+  {
+    // Indian law (Drugs and Magic Remedies Act, 1954) restricts advertising medicines for sexual impotence.
+    // Keep this page to information and consultation: do not name or promise medicines here.
+    id: "erectile-dysfunction",
+    slug: "erectile-dysfunction-impotency",
+    name: "Erectile Dysfunction (Impotency)",
+    heading: "Erectile Dysfunction and Impotency Consultation in Salem",
+    title: "Erectile Dysfunction & Impotency Doctor in Salem",
+    description:
+      "Confidential erectile dysfunction (impotency) consultation at Vignesh Hospital, Salem. Learn the common causes, which tests may help and how to book.",
+    intro:
+      "Erectile dysfunction, also called impotency or ED, means regularly having difficulty getting or keeping an erection firm enough for sex. It is common, becomes more likely with age, and is often linked to general health. You can discuss it privately with a doctor at Vignesh Hospital, Salem.",
+    symptoms: [
+      "Difficulty getting an erection",
+      "Difficulty keeping an erection",
+      "Reduced sexual desire",
+      "Worry or stress about sex",
+    ],
+    approachHeading: "What the consultation covers",
+    approach:
+      "The first aim is to find out why it is happening. The doctor talks with you about your general health, medicines, habits, stress and relationship, and explains which checks are worthwhile. You are welcome to bring your partner.",
+    steps: [
+      "Private discussion of symptoms and medical history",
+      "Review of the medicines you take and any existing reports",
+      "Advice on tests, such as blood sugar, cholesterol and testosterone",
+      "Guidance on sleep, exercise, smoking, alcohol and stress",
+      "Referral to a specialist where needed",
+    ],
+    seekCare:
+      "Go to an emergency department for an erection that lasts more than four hours, or for chest pain during sex. See a doctor soon if the problem started after an injury or a new medicine, or if you have diabetes, high blood pressure or heart disease.",
+    faqs: erectileDysfunctionFaqs,
   },
   {
     id: "nervous-weakness",

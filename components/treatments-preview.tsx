@@ -13,7 +13,6 @@ export function TreatmentsPreview() {
       title: "Asthma allergy",
       description: "Natural respiratory care with proven Siddha remedies",
       duration: "3-6 months",
-      successRate: "92%",
     },
     {
       icon: Gem,
@@ -21,7 +20,6 @@ export function TreatmentsPreview() {
       title: "Kidney Stone",
       description: "Non-invasive stone dissolution therapy",
       duration: "1-3 months",
-      successRate: "90%",
     },
     {
       icon: Bone,
@@ -29,7 +27,6 @@ export function TreatmentsPreview() {
       title: "Arthritis",
       description: "Joint pain relief through traditional herbal treatments",
       duration: "4-8 months",
-      successRate: "88%",
     },
     {
       icon: CircleDotDashed,
@@ -37,7 +34,6 @@ export function TreatmentsPreview() {
       title: "Piles",
       description: "Gentle treatment without surgical intervention",
       duration: "2-4 months",
-      successRate: "93%",
     },
     {
       icon: Scissors,
@@ -45,7 +41,6 @@ export function TreatmentsPreview() {
       title: "Hair Problems",
       description: "Restore hair growth with herbal treatments",
       duration: "3-6 months",
-      successRate: "87%",
     },
     {
       icon: Sparkles,
@@ -53,7 +48,6 @@ export function TreatmentsPreview() {
       title: "Skin Problems",
       description: "Holistic skin care for lasting results",
       duration: "2-4 months",
-      successRate: "95%",
     },
     {
       icon: Droplets,
@@ -61,7 +55,6 @@ export function TreatmentsPreview() {
       title: "Menstrual Disorder",
       description: "Natural hormonal balance and cycle regulation",
       duration: "3-6 months",
-      successRate: "91%",
     },
     {
       icon: MoreHorizontal,
@@ -69,7 +62,6 @@ export function TreatmentsPreview() {
       title: "Impotency/Infertility",
       description: "Confidential treatment with proven results",
       duration: "4-8 months",
-      successRate: "89%",
     }
   ]
 
@@ -107,12 +99,6 @@ export function TreatmentsPreview() {
                     <span className="text-xs text-gray-500">Duration:</span>
                     <Badge variant="outline" className="text-xs">
                       {treatment.duration}
-                    </Badge>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-xs text-gray-500">Success Rate:</span>
-                    <Badge className="text-xs bg-green-100 text-green-700 hover:bg-green-100">
-                      {treatment.successRate}
                     </Badge>
                   </div>
                 </div>

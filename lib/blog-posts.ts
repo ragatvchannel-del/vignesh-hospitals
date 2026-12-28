@@ -97,7 +97,7 @@ export const blogPosts: Record<string, BlogPostData> = {
         </ul>
 
         <h2>Success Stories from Our Practice</h2>
-        <p>Over our 29 years of practice, we've successfully treated thousands of allergy patients using these traditional methods. Many patients report 70-80% reduction in symptoms within 4-6 weeks of consistent treatment.</p>
+        <p>Over our 29 years of practice, we've successfully treated thousands of allergy patients using these traditional methods.</p>
 
         <p>Remember, natural healing takes time but provides lasting results without side effects. Consistency and patience are key to success with traditional remedies.</p>
       `,
@@ -756,16 +756,6 @@ export const blogPosts: Record<string, BlogPostData> = {
           <li>Significant limitation in daily activities</li>
         </ul>
 
-        <h2>Success Rates and Expectations</h2>
-        <p>Our 29 years of experience treating arthritis patients shows:</p>
-        <ul>
-          <li>80-90% patients experience significant pain reduction</li>
-          <li>70% show improved joint mobility</li>
-          <li>60% reduce or eliminate conventional medications</li>
-          <li>85% report improved quality of life</li>
-          <li>Treatment typically shows results within 3-6 months</li>
-        </ul>
-
         <p>Natural arthritis management requires patience and consistency, but the results are often superior to conventional treatments with fewer side effects. At Vignesh Hospital, we create personalized treatment plans combining the best of Siddha medicine, homeopathy, and modern lifestyle modifications to help you achieve lasting relief from arthritis pain.</p>
 
         <p>Contact us today to begin your journey toward natural arthritis management and improved joint health.</p>
@@ -1113,16 +1103,6 @@ export const blogPosts: Record<string, BlogPostData> = {
           <li>Severe menopausal symptoms</li>
           <li>Unusual bleeding or discharge</li>
           <li>Persistent mood changes</li>
-        </ul>
-
-        <h2>Success Rates and Expectations</h2>
-        <p>Our comprehensive approach to women's health shows:</p>
-        <ul>
-          <li>85% of PCOS patients achieve regular cycles</li>
-          <li>75% of fertility patients conceive within 12 months</li>
-          <li>90% of menopause patients report symptom improvement</li>
-          <li>80% reduce dependence on conventional medications</li>
-          <li>95% report improved quality of life</li>
         </ul>
 
         <p>Women's health requires a personalized, holistic approach that honors the natural rhythms and cycles of the female body. At Vignesh Hospital, our 29 years of experience in traditional medicine allows us to provide comprehensive care that addresses not just symptoms, but the underlying causes of women's health issues.</p>
@@ -1506,16 +1486,6 @@ export const blogPosts: Record<string, BlogPostData> = {
           <li>Engage in meaningful activities</li>
           <li>Regular health check-ups</li>
           <li>Continuous learning and growth</li>
-        </ul>
-
-        <h2>Success Rates and Expectations</h2>
-        <p>Our holistic approach to mental health shows:</p>
-        <ul>
-          <li>85% of anxiety patients report significant improvement</li>
-          <li>75% of depression patients achieve remission</li>
-          <li>90% of insomnia patients restore normal sleep</li>
-          <li>70% reduce or eliminate psychiatric medications</li>
-          <li>95% report improved quality of life</li>
         </ul>
 
         <p>Mental health is not just the absence of mental illness, but a state of complete emotional, psychological, and social well-being. Traditional medicine offers a comprehensive approach that addresses not just symptoms, but the whole person - mind, body, and spirit.</p>

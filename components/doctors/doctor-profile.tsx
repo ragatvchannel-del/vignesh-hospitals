@@ -35,7 +35,6 @@ interface DoctorData {
   image: string
   rating: number
   totalPatients: string
-  successRate: string
   qualifications: Array<{
     degree: string
     fullForm: string
@@ -138,13 +137,6 @@ export function DoctorProfile({ doctor }: DoctorProfileProps) {
                       <Users className="h-8 w-8 mx-auto mb-2 text-yellow-300" />
                       <div className="text-2xl font-bold">{doctor.totalPatients}</div>
                       <div className="text-sm opacity-80">Patients Treated</div>
-                    </CardContent>
-                  </Card>
-                  <Card className="bg-white/10 backdrop-blur border-white/20">
-                    <CardContent className="p-4 text-center">
-                      <CheckCircle className="h-8 w-8 mx-auto mb-2 text-green-300" />
-                      <div className="text-2xl font-bold">{doctor.successRate}</div>
-                      <div className="text-sm opacity-80">Success Rate</div>
                     </CardContent>
                   </Card>
                 </div>

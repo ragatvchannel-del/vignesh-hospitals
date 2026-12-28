@@ -215,7 +215,7 @@ export function AboutTeam() {
 
         {/* Team Stats */}
         <div className="bg-gradient-to-r from-green-50 to-blue-50 rounded-3xl p-8">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-6 text-center">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
             <div>
               <div className="text-3xl font-bold text-green-600 mb-2">12,700+</div>
               <div className="text-sm text-gray-600">Total Patients Treated</div>
@@ -227,10 +227,6 @@ export function AboutTeam() {
             <div>
               <div className="text-3xl font-bold text-purple-600 mb-2">4.9</div>
               <div className="text-sm text-gray-600">Average Patient Rating</div>
-            </div>
-            <div>
-              <div className="text-3xl font-bold text-orange-600 mb-2">95%</div>
-              <div className="text-sm text-gray-600">Treatment Success Rate</div>
             </div>
           </div>
         </div>

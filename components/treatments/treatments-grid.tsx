@@ -39,7 +39,6 @@ export function TreatmentsGrid() {
       approach: "Natural bronchodilators, immune system balancing herbs, and personalized homeopathic formulas.",
       symptoms: ["Shortness of breath", "Wheezing sounds", "Chest tightness", "Chronic cough", "Fatigue"],
       duration: "3-6 months",
-      successRate: "92%",
       color: "from-blue-500 to-cyan-500",
       bgColor: "bg-blue-50",
       iconColor: "text-blue-600",
@@ -66,7 +65,6 @@ export function TreatmentsGrid() {
       approach: "Herbal formulations that break down stones, along with hydration therapy.",
       symptoms: ["Severe abdominal pain", "Painful urination", "Blood in urine", "Nausea", "Frequent urination"],
       duration: "1-3 months",
-      successRate: "90%",
       color: "from-teal-500 to-cyan-500",
       bgColor: "bg-teal-50",
       iconColor: "text-teal-600",
@@ -93,7 +91,6 @@ export function TreatmentsGrid() {
       approach: "Anti-inflammatory Siddha herbs, lifestyle modification, pain-relief massage oils.",
       symptoms: ["Joint pain", "Morning stiffness", "Swelling", "Reduced mobility", "Muscle weakness"],
       duration: "4-8 months",
-      successRate: "88%",
       color: "from-orange-500 to-red-500",
       bgColor: "bg-orange-50",
       iconColor: "text-orange-600",
@@ -120,7 +117,6 @@ export function TreatmentsGrid() {
       approach: "Internal medicine, dietary regulation, external herbal applications.",
       symptoms: ["Rectal bleeding", "Pain during bowel movements", "Swelling", "Itching", "Discomfort"],
       duration: "2-4 months",
-      successRate: "93%",
       color: "from-red-500 to-pink-500",
       bgColor: "bg-red-50",
       iconColor: "text-red-600",
@@ -147,7 +143,6 @@ export function TreatmentsGrid() {
       approach: "Herbal oils, internal blood purifiers, and lifestyle guidance.",
       symptoms: ["Excessive hair fall", "Thinning hair", "Dandruff", "Itchy scalp", "Bald patches"],
       duration: "3-6 months",
-      successRate: "87%",
       color: "from-amber-500 to-orange-500",
       bgColor: "bg-amber-50",
       iconColor: "text-amber-600",
@@ -174,7 +169,6 @@ export function TreatmentsGrid() {
       approach: "Internal detox using herbal mixtures and topical natural applications.",
       symptoms: ["Skin rashes", "Itching", "Discoloration", "Dry patches", "Acne breakouts"],
       duration: "2-4 months",
-      successRate: "95%",
       color: "from-pink-500 to-rose-500",
       bgColor: "bg-pink-50",
       iconColor: "text-pink-600",
@@ -201,7 +195,6 @@ export function TreatmentsGrid() {
       approach: "Hormonal balancing herbs, uterine tonics, and stress management techniques.",
       symptoms: ["Irregular periods", "Heavy bleeding", "Painful periods", "PCOD/PCOS", "Mood swings"],
       duration: "4-8 months",
-      successRate: "91%",
       color: "from-rose-500 to-pink-500",
       bgColor: "bg-rose-50",
       iconColor: "text-rose-600",
@@ -225,16 +218,15 @@ export function TreatmentsGrid() {
       shortDescription: "Lack of stamina, erection issues, infertility, low sperm count.",
       fullDescription:
         "Sexual health issues can affect confidence and relationships. Our confidential treatment approach addresses both physical and psychological aspects for both men and women.",
-      approach: "Personalized tonics, stress relief methods, hormonal balance treatments.",
+      approach: "Confidential consultation, stress management and lifestyle guidance.",
       symptoms: ["Low stamina", "Erectile dysfunction", "Premature ejaculation", "Low libido", "Infertility"],
       duration: "4-8 months",
-      successRate: "89%",
       color: "from-indigo-500 to-purple-500",
       bgColor: "bg-indigo-50",
       iconColor: "text-indigo-600",
       treatmentSteps: [
         "Confidential consultation",
-        "Personalized tonic preparations",
+        "Review of reports or advice on tests",
         "Stress management techniques",
         "Lifestyle optimization",
       ],
@@ -255,7 +247,6 @@ export function TreatmentsGrid() {
       approach: "Nerve-strengthening herbs, stress management, and mental wellness therapies.",
       symptoms: ["Mental fatigue", "Memory problems", "Anxiety", "Depression", "Concentration issues"],
       duration: "3-6 months",
-      successRate: "85%",
       color: "from-purple-500 to-indigo-500",
       bgColor: "bg-purple-50",
       iconColor: "text-purple-600",
@@ -282,7 +273,6 @@ export function TreatmentsGrid() {
       approach: "Ulcer-healing herbs, digestive tonics, and dietary regulation.",
       symptoms: ["Stomach pain", "Burning sensation", "Acidity", "Nausea", "Loss of appetite"],
       duration: "2-4 months",
-      successRate: "92%",
       color: "from-green-500 to-teal-500",
       bgColor: "bg-green-50",
       iconColor: "text-green-600",
@@ -343,13 +333,6 @@ export function TreatmentsGrid() {
                     <Badge variant="outline" className="text-xs">
                       <Clock className="h-3 w-3 mr-1" />
                       {treatment.duration}
-                    </Badge>
-                  </div>
-                  <div className="flex justify-between items-center text-sm">
-                    <span className="text-gray-500">Success Rate:</span>
-                    <Badge className="text-xs bg-green-100 text-green-700 hover:bg-green-100">
-                      <CheckCircle className="h-3 w-3 mr-1" />
-                      {treatment.successRate}
                     </Badge>
                   </div>
                 </div>

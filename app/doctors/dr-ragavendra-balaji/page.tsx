@@ -25,7 +25,6 @@ const doctorData = {
   image: "/images/ragavendra-balaji.jpeg", // ✅ fixed image path
   rating: 4.8,
   totalPatients: "10,000+",
-  successRate: "95%",
   qualifications: [
     {
       degree: "BHMS",
@@ -99,7 +98,6 @@ const doctorData = {
   highlights: [
     "29 Years Hospital Experience",
     "10,000+ Patients Treated",
-    "95% Success Rate",
     "Chronic Disease Specialist",
     "Mental Health Expert",
     "Fertility Specialist",

@@ -87,6 +87,12 @@ export function Footer() {
               <Link href="/about" className="block text-gray-300 hover:text-emerald-400 transition-colors text-sm">
                 About Us
               </Link>
+              <Link href="/siddha-hospital-salem" className="block text-gray-300 hover:text-emerald-400 transition-colors text-sm">
+                Siddha Hospital in Salem
+              </Link>
+              <Link href="/homeopathy-hospital-salem" className="block text-gray-300 hover:text-emerald-400 transition-colors text-sm">
+                Homeopathy Hospital in Salem
+              </Link>
               <Link href="/treatments" className="block text-gray-300 hover:text-emerald-400 transition-colors text-sm">
                 Treatments
               </Link>

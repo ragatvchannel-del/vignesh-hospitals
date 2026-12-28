@@ -44,7 +44,9 @@ export function HeroSection() {
                 <span className="block text-green-600">Hospital in Salem</span>
               </h1>
               <p className="text-xl text-gray-600 leading-relaxed max-w-2xl">
-                Traditional healing, modern care. Trusted by generations in Salem, Vignesh Multi Speciality Hospital offers expert care in Siddha and Homeopathy medicine.
+                Traditional healing, modern care. Trusted by generations in Salem, Vignesh Multi Speciality Hospital offers expert care at our{" "}
+                <Link href="/siddha-hospital-salem" className="text-green-700 underline">Siddha hospital</Link> and{" "}
+                <Link href="/homeopathy-hospital-salem" className="text-green-700 underline">homeopathy hospital</Link>.
               </p>
             </div>
 

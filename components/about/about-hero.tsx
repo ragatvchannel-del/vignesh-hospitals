@@ -17,7 +17,6 @@ export function AboutHero() {
   const achievements = [
     { icon: Award, label: "29+ Years", sublabel: "Legacy" },
     { icon: Users, label: "10,000+", sublabel: "Patients" },
-    { icon: Heart, label: "95%", sublabel: "Success Rate" },
     { icon: Clock, label: "24/7", sublabel: "Emergency" },
   ]
 
@@ -78,7 +77,7 @@ export function AboutHero() {
             </div>
 
             {/* Achievement Cards */}
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 pt-8">
+            <div className="grid grid-cols-3 gap-4 pt-8">
               {achievements.map((achievement, index) => (
                 <div
                   key={index}

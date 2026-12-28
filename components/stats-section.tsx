@@ -1,5 +1,5 @@
 import { Card, CardContent } from "@/components/ui/card"
-import { TrendingUp, Users, Award, Clock } from "lucide-react"
+import { Users, Award, Clock } from "lucide-react"
 
 export function StatsSection() {
   const stats = [
@@ -14,12 +14,6 @@ export function StatsSection() {
       number: "29+",
       label: "Years Experience",
       description: "Three generations of expertise",
-    },
-    {
-      icon: TrendingUp,
-      number: "95%",
-      label: "Success Rate",
-      description: "In chronic disease treatment",
     },
     {
       icon: Clock,
@@ -41,7 +35,7 @@ export function StatsSection() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {stats.map((stat, index) => (
             <Card key={index} className="text-center border-none shadow-lg bg-white/80 backdrop-blur">
               <CardContent className="p-8">

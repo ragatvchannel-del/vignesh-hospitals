@@ -5,6 +5,9 @@ import { DoctorsPreview } from "@/components/doctors-preview"
 import { TestimonialsPreview } from "@/components/testimonials-preview"
 import { StatsSection } from "@/components/stats-section"
 import { CTASection } from "@/components/cta-section"
+import { BranchList } from "@/components/branch-list"
+import { FaqSection } from "@/components/faq-section"
+import { homeFaqs } from "@/lib/faqs"
 import { pageMetadata } from "@/lib/seo"
 import WhatsAppPopup from "@/components/WhatsAppPopup"
 
@@ -44,6 +47,13 @@ export default function HomePage() {
         <TestimonialsPreview />
       </section>
       
+      <div className="bg-gray-50 py-16">
+        <div className="container mx-auto px-4 max-w-5xl space-y-8">
+          <BranchList />
+          <FaqSection faqs={homeFaqs} />
+        </div>
+      </div>
+
       <section aria-label="Call to action">
         <CTASection />
       </section>

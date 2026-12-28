@@ -3,6 +3,7 @@ import { notFound } from "next/navigation"
 import type { Metadata } from "next"
 import { AlertTriangle, Calendar, CheckCircle, Phone } from "lucide-react"
 import { Breadcrumbs } from "@/components/breadcrumbs"
+import { FaqSection } from "@/components/faq-section"
 import { Button } from "@/components/ui/button"
 import WhatsAppPopup from "@/components/WhatsAppPopup"
 import { blogPath } from "@/lib/blog-slugs"
@@ -82,7 +83,9 @@ export default async function TreatmentPage({ params }: PageProps) {
           </section>
 
           <section className="bg-white rounded-xl border p-6">
-            <h2 className="text-2xl font-bold text-gray-900 mb-4">Our Siddha and Homeopathy approach</h2>
+            <h2 className="text-2xl font-bold text-gray-900 mb-4">
+              {treatment.approachHeading ?? "Our Siddha and Homeopathy approach"}
+            </h2>
             <p className="text-gray-700 leading-relaxed mb-6">{treatment.approach}</p>
             <h3 className="text-lg font-semibold text-gray-900 mb-3">What to expect</h3>
             <ol className="list-decimal pl-5 space-y-2 text-gray-700">
@@ -127,6 +130,8 @@ export default async function TreatmentPage({ params }: PageProps) {
               .
             </p>
           </section>
+
+          {treatment.faqs && <FaqSection faqs={treatment.faqs} />}
 
           <nav aria-label="Other treatments" className="bg-white rounded-xl border p-6">
             <h2 className="text-xl font-bold text-gray-900 mb-4">Other treatments</h2>

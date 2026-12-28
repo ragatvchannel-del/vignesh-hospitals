@@ -8,6 +8,8 @@ import { treatments } from "@/lib/treatments"
 const pages = [
   "/",
   "/about",
+  "/siddha-hospital-salem",
+  "/homeopathy-hospital-salem",
   "/treatments",
   "/doctors",
   "/doctors/dr-ragavendra-balaji",

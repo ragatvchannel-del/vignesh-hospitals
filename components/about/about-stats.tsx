@@ -9,7 +9,6 @@ export function AboutStats() {
   const [counters, setCounters] = useState({
     patients: 0,
     years: 0,
-    success: 0,
     doctors: 0,
   })
   const sectionRef = useRef<HTMLDivElement>(null)
@@ -17,7 +16,6 @@ export function AboutStats() {
   const finalValues = {
     patients: 10000,
     years: 29,
-    success: 95,
     doctors: 15,
   }
 
@@ -52,7 +50,6 @@ export function AboutStats() {
       setCounters({
         patients: Math.floor(finalValues.patients * progress),
         years: Math.floor(finalValues.years * progress),
-        success: Math.floor(finalValues.success * progress),
         doctors: Math.floor(finalValues.doctors * progress),
       })
 
@@ -83,16 +80,6 @@ export function AboutStats() {
       color: "from-green-500 to-emerald-500",
       bgColor: "bg-green-50",
       iconColor: "text-green-600",
-    },
-    {
-      icon: TrendingUp,
-      number: counters.success,
-      suffix: "%",
-      label: "Success Rate",
-      description: "In chronic disease treatment",
-      color: "from-purple-500 to-pink-500",
-      bgColor: "bg-purple-50",
-      iconColor: "text-purple-600",
     },
     {
       icon: Heart,
@@ -150,7 +137,7 @@ export function AboutStats() {
         </div>
 
         {/* Main Stats */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
           {stats.map((stat, index) => (
             <Card
               key={index}

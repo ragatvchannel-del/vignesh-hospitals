@@ -177,7 +177,12 @@ const treatments = [
     description: "Restore hormonal balance for better menstrual health.",
   },
   {
-    title: "Impotency / Infertility",
+    title: "Erectile Dysfunction",
+    href: treatmentPath("erectile-dysfunction"),
+    description: "Confidential consultation for impotency (ED).",
+  },
+  {
+    title: "Infertility",
     href: treatmentPath("male-impotency"),
     description: "Improve fertility with Siddha and Homeo care.",
   },

@@ -10,7 +10,6 @@ export function TreatmentsCTA() {
   const benefits = [
     { icon: Shield, text: "100% Natural medicines with no side effects" },
     { icon: Award, text: "29+ years of proven treatment experience" },
-    { icon: CheckCircle, text: "95% success rate in chronic diseases" },
     { icon: Clock, text: "Same-day appointments available" },
   ]
 
@@ -153,14 +152,10 @@ export function TreatmentsCTA() {
         </div>
 
         {/* Trust Indicators */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-6 text-center text-white">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-center text-white">
           <div>
             <div className="text-3xl font-bold mb-2">10,000+</div>
             <div className="text-white/80">Patients Treated</div>
-          </div>
-          <div>
-            <div className="text-3xl font-bold mb-2">95%</div>
-            <div className="text-white/80">Success Rate</div>
           </div>
           <div>
             <div className="text-3xl font-bold mb-2">29+</div>

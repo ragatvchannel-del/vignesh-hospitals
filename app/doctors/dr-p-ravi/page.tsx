@@ -25,7 +25,6 @@ const doctorData = {
   image: "/images/dad.jpeg",
   rating: 4.9,
   totalPatients: "50,000+",
-  successRate: "98%",
   qualifications: [
     {
       degree: "BSMS",
@@ -97,7 +96,6 @@ const doctorData = {
     "Founder - Vignesh Siddha Hospital",
     "Former District Siddha Medical Officer",
     "50,000+ Patients Treated",
-    "98% Success Rate",
     "Traditional Family Healing Legacy",
     "Expert in Classical Siddha Treatments"
   ],
