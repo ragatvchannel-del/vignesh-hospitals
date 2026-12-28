@@ -57,8 +57,8 @@ export function HeroSection() {
                   <Heart className="w-5 h-5 text-green-600" />
                 </div>
                 <div>
-                  <p className="font-semibold text-gray-900">Side-Effect Free</p>
-                  <p className="text-sm text-gray-600">Natural treatments</p>
+                  <p className="font-semibold text-gray-900">Personal Care Plans</p>
+                  <p className="text-sm text-gray-600">Siddha &amp; Homeopathy</p>
                 </div>
               </div>
               <div className="flex items-center space-x-3">

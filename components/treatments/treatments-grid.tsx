@@ -126,11 +126,6 @@ export function TreatmentsGrid() {
         "External herbal applications",
         "Dietary and lifestyle changes",
       ],
-      testimonial: {
-        name: "Venkat Rao",
-        text: "Completely cured without surgery. The treatment was gentle and very effective.",
-        rating: 5,
-      },
     },
     {
       id: "hair-fall",
@@ -178,11 +173,6 @@ export function TreatmentsGrid() {
         "Topical herbal applications",
         "Dietary and lifestyle guidance",
       ],
-      testimonial: {
-        name: "Priya Sharma",
-        text: "My skin problems that persisted for years were completely cured with their natural treatments.",
-        rating: 5,
-      },
     },
     {
       id: "menstrual-disorder",
@@ -298,7 +288,7 @@ export function TreatmentsGrid() {
             Our <span className="text-green-600">Treatment Specializations</span>
           </h2>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Comprehensive natural treatments for chronic conditions with proven results and no side effects.
+            Comprehensive natural treatments for chronic conditions.
           </p>
         </div>
 
@@ -403,15 +393,17 @@ export function TreatmentsGrid() {
                                 </ol>
                               </div>
 
-                              <div className="bg-green-50 p-4 rounded-lg">
-                                <h3 className="font-semibold text-gray-900 mb-3">Patient Success Story</h3>
-                                <blockquote className="text-gray-600 italic mb-2">
-                                  "{selectedTreatment.testimonial.text}"
-                                </blockquote>
-                                <cite className="text-green-600 font-medium">
-                                  — {selectedTreatment.testimonial.name}
-                                </cite>
-                              </div>
+                              {selectedTreatment.testimonial && (
+                                <div className="bg-green-50 p-4 rounded-lg">
+                                  <h3 className="font-semibold text-gray-900 mb-3">Patient Success Story</h3>
+                                  <blockquote className="text-gray-600 italic mb-2">
+                                    "{selectedTreatment.testimonial.text}"
+                                  </blockquote>
+                                  <cite className="text-green-600 font-medium">
+                                    — {selectedTreatment.testimonial.name}
+                                  </cite>
+                                </div>
+                              )}
 
                               <div className="flex space-x-2">
                                 <Button asChild className="flex-1 bg-green-600 hover:bg-green-700">

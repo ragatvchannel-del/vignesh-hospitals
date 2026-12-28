@@ -20,7 +20,7 @@ export const blogPosts: Record<string, BlogPostData> = {
       title: "Natural Remedies for Seasonal Allergies: Ancient Wisdom for Modern Problems",
       seoTitle: "Natural Remedies for Seasonal Allergies | Vignesh Hospital",
       content: `
-        <p>Seasonal allergies affect millions of people worldwide, causing symptoms like sneezing, runny nose, itchy eyes, and congestion. While modern medicine offers antihistamines and other medications, traditional Siddha medicine provides natural, time-tested solutions that address the root cause of allergies without side effects.</p>
+        <p>Seasonal allergies affect millions of people worldwide, causing symptoms like sneezing, runny nose, itchy eyes, and congestion. While modern medicine offers antihistamines and other medications, traditional Siddha medicine provides natural, time-tested solutions that address the root cause of allergies.</p>
 
         <h2>Understanding Seasonal Allergies from a Traditional Perspective</h2>
         <p>In Siddha medicine, seasonal allergies are viewed as an imbalance in the body's natural defense mechanisms. The ancient texts describe how environmental changes affect our internal harmony, leading to hypersensitive reactions to normally harmless substances like pollen, dust, or mold.</p>
@@ -41,7 +41,7 @@ export const blogPosts: Record<string, BlogPostData> = {
         <p><strong>Usage:</strong> Take 2-3 neem capsules daily or drink 30ml fresh neem juice mixed with water on an empty stomach.</p>
 
         <h3>4. Licorice Root (Mulethi)</h3>
-        <p>Licorice root acts as a natural corticosteroid, reducing inflammation without side effects. It soothes irritated mucous membranes and reduces coughing.</p>
+        <p>Licorice root acts as a natural corticosteroid, reducing inflammation. It soothes irritated mucous membranes and reduces coughing.</p>
         <p><strong>Preparation:</strong> Boil 1 teaspoon licorice root powder in water for 15 minutes. Strain and drink twice daily.</p>
 
         <h2>Pranayama and Breathing Exercises</h2>
@@ -99,10 +99,10 @@ export const blogPosts: Record<string, BlogPostData> = {
         <h2>Success Stories from Our Practice</h2>
         <p>Over our 29 years of practice, we've successfully treated thousands of allergy patients using these traditional methods.</p>
 
-        <p>Remember, natural healing takes time but provides lasting results without side effects. Consistency and patience are key to success with traditional remedies.</p>
+        <p>Remember, natural healing takes time. Consistency and patience are key to success with traditional remedies.</p>
       `,
       excerpt:
-        "Discover time-tested Siddha medicine approaches to combat seasonal allergies without side effects. Learn about powerful herbs and lifestyle changes that can provide lasting relief.",
+        "Discover time-tested Siddha medicine approaches to combat seasonal allergies. Learn about powerful herbs and lifestyle changes that can provide lasting relief.",
       image: "/images/blogsimages/Natural Remedies for Seasonal Allergies Ancient Wisdom for Modern Problems in indian Style.jpeg",
       category: "Natural Remedies",
       author: "Dr. R. Ragavendra Balaji",
@@ -115,7 +115,7 @@ export const blogPosts: Record<string, BlogPostData> = {
       title: "The Power of Homeopathy in Treating Chronic Digestive Issues",
       seoTitle: "Homeopathy for Chronic Digestive Issues | Vignesh Hospital",
       content: `
-        <p>Chronic digestive issues affect millions worldwide, causing discomfort, pain, and significantly impacting quality of life. While conventional medicine often focuses on symptom management, homeopathy addresses the root cause of digestive disorders, providing long-lasting relief without side effects.</p>
+        <p>Chronic digestive issues affect millions worldwide, causing discomfort, pain, and significantly impacting quality of life. While conventional medicine often focuses on symptom management, homeopathy addresses the root cause of digestive disorders.</p>
 
         <h2>Understanding Digestive Health in Homeopathy</h2>
         <p>Homeopathy views digestive problems as manifestations of deeper constitutional imbalances. Rather than treating isolated symptoms, homeopathic remedies work to restore the body's natural healing mechanisms and improve overall digestive function.</p>
@@ -180,20 +180,6 @@ export const blogPosts: Record<string, BlogPostData> = {
           <li><strong>Syphilitic miasm:</strong> Destructive and ulcerative conditions</li>
         </ul>
 
-        <h2>Case Studies from Our Practice</h2>
-        
-        <h3>Case 1: Chronic IBS</h3>
-        <p><strong>Patient:</strong> 35-year-old software engineer with 8-year history of IBS</p>
-        <p><strong>Symptoms:</strong> Alternating constipation and diarrhea, severe bloating, stress-related flare-ups</p>
-        <p><strong>Treatment:</strong> Nux Vomica 200C followed by constitutional remedy Lycopodium</p>
-        <p><strong>Result:</strong> 80% improvement in 6 months, complete resolution in 12 months</p>
-
-        <h3>Case 2: Severe GERD</h3>
-        <p><strong>Patient:</strong> 45-year-old teacher with 5-year history of GERD</p>
-        <p><strong>Symptoms:</strong> Daily heartburn, nighttime acid reflux, difficulty swallowing</p>
-        <p><strong>Treatment:</strong> Natrum Phosphoricum 30C with dietary modifications</p>
-        <p><strong>Result:</strong> Significant improvement in 3 months, medication-free in 8 months</p>
-
         <h2>Dietary Guidelines for Digestive Health</h2>
         
         <h3>Foods That Heal:</h3>
@@ -249,12 +235,11 @@ export const blogPosts: Record<string, BlogPostData> = {
           <li><strong>Weeks 1-4:</strong> Initial response, some symptom relief</li>
           <li><strong>Months 2-3:</strong> Significant improvement in main symptoms</li>
           <li><strong>Months 4-6:</strong> Stabilization and deeper healing</li>
-          <li><strong>Months 6-12:</strong> Complete resolution and constitutional strengthening</li>
+          <li><strong>Months 6-12:</strong> Review of progress and constitutional care</li>
         </ul>
 
         <h2>Why Choose Homeopathy for Digestive Issues?</h2>
         <ul>
-          <li><strong>No side effects:</strong> Gentle, natural healing</li>
           <li><strong>Addresses root cause:</strong> Not just symptom suppression</li>
           <li><strong>Constitutional strengthening:</strong> Improves overall health</li>
           <li><strong>Cost-effective:</strong> Long-term savings compared to conventional treatment</li>
@@ -266,7 +251,7 @@ export const blogPosts: Record<string, BlogPostData> = {
         <p>If you're struggling with chronic digestive problems, consider the gentle yet powerful healing potential of homeopathy. Contact us today to begin your journey toward optimal digestive health.</p>
       `,
       excerpt:
-        "Understanding how homeopathic remedies work at the cellular level to restore digestive health. Case studies and treatment protocols from our 29 years of practice.",
+        "Understanding how homeopathic remedies work at the cellular level to restore digestive health. Includes treatment approaches, diet guidelines and when to seek help.",
       image: "/images/blogsimages/2power.jpeg",
       category: "Traditional Medicine",
       author: "Dr. R. Ragavendra Balaji",
@@ -481,7 +466,6 @@ export const blogPosts: Record<string, BlogPostData> = {
         <h2>Success Stories</h2>
         <p>Over our 29 years of practice, we've helped thousands of patients strengthen their immunity naturally. Many report:</p>
         <ul>
-          <li>50-70% reduction in seasonal illnesses</li>
           <li>Improved energy and vitality</li>
           <li>Better sleep quality</li>
           <li>Enhanced mental clarity</li>
@@ -549,7 +533,7 @@ export const blogPosts: Record<string, BlogPostData> = {
         <p><strong>Usage:</strong> Take 500mg Guggul extract twice daily with warm water after meals</p>
 
         <h3>2. Shallaki (Boswellia) - Nature's Anti-inflammatory</h3>
-        <p>Boswellic acids in Shallaki provide powerful anti-inflammatory effects without side effects.</p>
+        <p>Boswellic acids in Shallaki provide powerful anti-inflammatory effects.</p>
         <p><strong>Benefits:</strong></p>
         <ul>
           <li>Reduces joint inflammation</li>
@@ -723,20 +707,6 @@ export const blogPosts: Record<string, BlogPostData> = {
           <li>Avoid repetitive stress on joints</li>
         </ul>
 
-        <h2>Case Studies from Our Practice</h2>
-
-        <h3>Case 1: Rheumatoid Arthritis</h3>
-        <p><strong>Patient:</strong> 42-year-old woman with 5-year history of RA</p>
-        <p><strong>Symptoms:</strong> Severe morning stiffness, joint swelling, fatigue</p>
-        <p><strong>Treatment:</strong> Yogaraja Guggulu, Panchakarma therapy, dietary modifications</p>
-        <p><strong>Result:</strong> 70% improvement in 6 months, medication reduction possible</p>
-
-        <h3>Case 2: Osteoarthritis</h3>
-        <p><strong>Patient:</strong> 58-year-old man with knee osteoarthritis</p>
-        <p><strong>Symptoms:</strong> Knee pain, difficulty walking, stiffness</p>
-        <p><strong>Treatment:</strong> Shallaki, external oil applications, yoga therapy</p>
-        <p><strong>Result:</strong> Significant pain reduction, improved mobility in 4 months</p>
-
         <h2>Prevention Strategies</h2>
         <ul>
           <li><strong>Maintain healthy weight:</strong> Reduces stress on joints</li>
@@ -756,7 +726,7 @@ export const blogPosts: Record<string, BlogPostData> = {
           <li>Significant limitation in daily activities</li>
         </ul>
 
-        <p>Natural arthritis management requires patience and consistency, but the results are often superior to conventional treatments with fewer side effects. At Vignesh Hospital, we create personalized treatment plans combining the best of Siddha medicine, homeopathy, and modern lifestyle modifications to help you achieve lasting relief from arthritis pain.</p>
+        <p>Natural arthritis management requires patience and consistency. At Vignesh Hospital, we create personalized treatment plans combining the best of Siddha medicine, homeopathy, and modern lifestyle modifications to help you manage arthritis pain.</p>
 
         <p>Contact us today to begin your journey toward natural arthritis management and improved joint health.</p>
       `,
@@ -774,7 +744,7 @@ export const blogPosts: Record<string, BlogPostData> = {
       title: "Women's Health: Natural Solutions for Hormonal Balance",
       seoTitle: "Women's Health: Natural Hormonal Balance | Vignesh Hospital",
       content: `
-        <p>Women's health encompasses unique physiological processes that require specialized care and understanding. Traditional medicine offers gentle, effective solutions for common women's health issues, focusing on hormonal balance, reproductive health, and overall well-being without the side effects often associated with conventional treatments.</p>
+        <p>Women's health encompasses unique physiological processes that require specialized care and understanding. Traditional medicine offers gentle, effective solutions for common women's health issues, focusing on hormonal balance, reproductive health, and overall well-being.</p>
 
         <h2>Understanding Women's Health in Traditional Medicine</h2>
         <p>In Siddha and Ayurvedic traditions, women's health is viewed through the lens of the three doshas (Vata, Pitta, Kapha) and their cyclical nature. Women's bodies naturally fluctuate through various phases:</p>
@@ -1041,23 +1011,6 @@ export const blogPosts: Record<string, BlogPostData> = {
           <li><strong>Schisandra:</strong> Supports adrenal function</li>
         </ul>
 
-        <h2>Case Studies from Our Practice</h2>
-
-        <h3>Case 1: PCOS Management</h3>
-        <p><strong>Patient:</strong> 28-year-old woman with PCOS, irregular periods, weight gain</p>
-        <p><strong>Treatment:</strong> Shatavari, Ashoka, dietary modifications, exercise program</p>
-        <p><strong>Results:</strong> Regular periods restored in 4 months, 15kg weight loss in 8 months</p>
-
-        <h3>Case 2: Menopause Support</h3>
-        <p><strong>Patient:</strong> 52-year-old woman with severe hot flashes, mood swings</p>
-        <p><strong>Treatment:</strong> Black Cohosh, Sage, stress management, dietary changes</p>
-        <p><strong>Results:</strong> 70% reduction in hot flashes, improved mood stability in 3 months</p>
-
-        <h3>Case 3: Fertility Enhancement</h3>
-        <p><strong>Couple:</strong> Trying to conceive for 2 years</p>
-        <p><strong>Treatment:</strong> Preconception care for both partners, stress reduction, nutritional support</p>
-        <p><strong>Results:</strong> Successful conception within 6 months of treatment</p>
-
         <h2>Prevention and Long-term Health</h2>
 
         <h3>Hormonal Health Maintenance</h3>
@@ -1123,7 +1076,7 @@ export const blogPosts: Record<string, BlogPostData> = {
       title: "Stress and Mental Health: Traditional Approaches to Modern Problems",
       seoTitle: "Stress & Mental Health: Traditional Approaches",
       content: `
-        <p>In today's fast-paced world, stress and mental health issues have become epidemic. While modern psychiatry offers pharmaceutical solutions, traditional medicine provides time-tested, holistic approaches that address the root causes of mental distress while promoting overall well-being without dependency or side effects.</p>
+        <p>In today's fast-paced world, stress and mental health issues have become epidemic. While modern psychiatry offers pharmaceutical solutions, traditional medicine provides time-tested, holistic approaches that address the root causes of mental distress while promoting overall well-being.</p>
 
         <h2>Understanding Mental Health in Traditional Medicine</h2>
         <p>Traditional systems like Siddha, Ayurveda, and Homeopathy view mental health as inseparable from physical health. The mind-body connection is fundamental, with mental disturbances often manifesting as physical symptoms and vice versa.</p>
@@ -1437,26 +1390,6 @@ export const blogPosts: Record<string, BlogPostData> = {
           <li>Regular exercise routine</li>
           <li>Social activities and connections</li>
         </ul>
-
-        <h2>Case Studies from Our Practice</h2>
-
-        <h3>Case 1: Generalized Anxiety Disorder</h3>
-        <p><strong>Patient:</strong> 32-year-old software engineer with chronic anxiety</p>
-        <p><strong>Symptoms:</strong> Constant worry, insomnia, digestive issues, panic attacks</p>
-        <p><strong>Treatment:</strong> Ashwagandha, Brahmi, meditation training, dietary changes</p>
-        <p><strong>Results:</strong> 80% reduction in anxiety symptoms within 3 months</p>
-
-        <h3>Case 2: Major Depression</h3>
-        <p><strong>Patient:</strong> 45-year-old woman with post-divorce depression</p>
-        <p><strong>Symptoms:</strong> Persistent sadness, loss of interest, fatigue, social withdrawal</p>
-        <p><strong>Treatment:</strong> Constitutional homeopathy (Natrum Mur), St. John's Wort, counseling support</p>
-        <p><strong>Results:</strong> Significant mood improvement within 6 weeks, full recovery in 4 months</p>
-
-        <h3>Case 3: Chronic Insomnia</h3>
-        <p><strong>Patient:</strong> 38-year-old businessman with stress-related insomnia</p>
-        <p><strong>Symptoms:</strong> Difficulty falling asleep, frequent awakening, daytime fatigue</p>
-        <p><strong>Treatment:</strong> Sleep hygiene protocol, Valerian, Jatamansi, stress management</p>
-        <p><strong>Results:</strong> Normal sleep patterns restored within 6 weeks</p>
 
         <h2>Integration with Conventional Treatment</h2>
         <p>Traditional approaches can complement conventional mental health treatment:</p>

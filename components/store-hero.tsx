@@ -20,8 +20,8 @@ export function StoreHero() {
             <div className="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-3">
               <Leaf className="h-8 w-8" />
             </div>
-            <h3 className="font-semibold mb-2">100% Natural</h3>
-            <p className="text-sm opacity-80">Pure herbal ingredients with no chemicals</p>
+            <h3 className="font-semibold mb-2">Herbal Products</h3>
+            <p className="text-sm opacity-80">Traditional herbal ingredients</p>
           </div>
           <div className="text-center">
             <div className="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-3">

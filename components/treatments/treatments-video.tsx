@@ -90,7 +90,7 @@ export function TreatmentsVideo() {
                     </li>
                     <li className="flex items-start">
                       <div className="w-2 h-2 bg-green-600 rounded-full mt-2 mr-3"></div>
-                      <span className="text-gray-600">Why natural medicines have no side effects</span>
+                      <span className="text-gray-600">How natural medicines are used in treatment</span>
                     </li>
                     <li className="flex items-start">
                       <div className="w-2 h-2 bg-green-600 rounded-full mt-2 mr-3"></div>

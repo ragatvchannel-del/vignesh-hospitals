@@ -111,8 +111,8 @@ export function AboutStats() {
     },
     {
       icon: Leaf,
-      title: "100% Natural",
-      description: "Pure herbal medicines with no side effects",
+      title: "Natural Medicines",
+      description: "Siddha and homeopathic medicines chosen for each patient",
     },
   ]
 

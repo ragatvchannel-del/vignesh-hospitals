@@ -26,20 +26,6 @@ export function TreatmentsTestimonials() {
       },
     },
     {
-      name: "Priya Sharma",
-      age: 38,
-      condition: "Chronic Eczema",
-      treatment: "Skin Disorders",
-      image: "/placeholder.svg?height=80&width=80",
-      rating: 5,
-      text: "My skin problems that persisted for years were completely cured with their natural treatments. The doctors are very caring and the medicines have no side effects.",
-      duration: "Treated in 3 months",
-      beforeAfter: {
-        before: "Severe itching, red patches",
-        after: "Clear, healthy skin, no recurrence",
-      },
-    },
-    {
       name: "Murugan S",
       age: 52,
       condition: "Severe Arthritis",

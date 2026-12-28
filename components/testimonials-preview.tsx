@@ -16,15 +16,6 @@ export function TestimonialsPreview() {
       duration: "Treated in 4 months",
     },
     {
-      name: "Priya Sharma",
-      age: 38,
-      condition: "Skin Disorders",
-      image: "/placeholder.svg?height=80&width=80",
-      rating: 5,
-      text: "My skin problems that persisted for years were completely cured with their natural treatments. The doctors are very caring and the medicines have no side effects.",
-      duration: "Treated in 3 months",
-    },
-    {
       name: "Murugan S",
       age: 52,
       condition: "Arthritis",
@@ -49,7 +40,7 @@ export function TestimonialsPreview() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12 max-w-4xl mx-auto">
           {testimonials.map((testimonial, index) => (
             <Card key={index} className="group hover:shadow-xl transition-all duration-300 border-none shadow-lg">
               <CardContent className="p-6">

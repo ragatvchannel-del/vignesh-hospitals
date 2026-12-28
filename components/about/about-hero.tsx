@@ -69,7 +69,7 @@ export function AboutHero() {
               <Button
                 variant="outline"
                 size="lg"
-                className="border-white/30 text-white hover:bg-white/10 px-8 py-4 text-lg font-medium"
+                className="bg-transparent border-white/30 text-white hover:bg-white/10 hover:text-white px-8 py-4 text-lg font-medium"
               >
                 <Play className="h-5 w-5 mr-2" />
                 Watch Our Story

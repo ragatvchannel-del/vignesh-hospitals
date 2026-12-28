@@ -123,7 +123,7 @@ export function DoctorProfile({ doctor }: DoctorProfileProps) {
                       onClick={contactWhatsApp}
                       variant="outline"
                       size="lg"
-                      className="border-white text-white hover:bg-white hover:text-green-600"
+                      className="bg-transparent border-white text-white hover:bg-white hover:text-green-600"
                     >
                       <MessageCircle className="h-5 w-5 mr-2" />
                       WhatsApp

@@ -11,7 +11,7 @@ const allPosts = [
   {
     id: "1",
     title: "Natural Remedies for Seasonal Allergies: Ancient Wisdom for Modern Problems",
-    excerpt: "Discover time-tested Siddha medicine approaches to combat seasonal allergies without side effects.",
+    excerpt: "Discover time-tested Siddha medicine approaches to combat seasonal allergies.",
     image: "/images/blogsimages/Natural Remedies for Seasonal Allergies Ancient Wisdom for Modern Problems in indian Style.jpeg",
     category: "Natural Remedies",
     author: "Dr. R. Ragavendra Balaji",

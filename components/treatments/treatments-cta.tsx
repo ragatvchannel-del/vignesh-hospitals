@@ -8,8 +8,8 @@ import Link from "next/link"
 
 export function TreatmentsCTA() {
   const benefits = [
-    { icon: Shield, text: "100% Natural medicines with no side effects" },
-    { icon: Award, text: "29+ years of proven treatment experience" },
+    { icon: Shield, text: "Care plans based on your own symptoms and history" },
+    { icon: Award, text: "29+ years of treatment experience" },
     { icon: Clock, text: "Same-day appointments available" },
   ]
 

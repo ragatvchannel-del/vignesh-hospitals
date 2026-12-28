@@ -28,20 +28,6 @@ export function AboutTestimonials() {
       },
     },
     {
-      name: "Priya Sharma",
-      age: 38,
-      condition: "Skin Disorders",
-      image: "/placeholder.svg?height=100&width=100",
-      rating: 5,
-      text: "My skin problems that persisted for years were completely cured with their natural treatments. The doctors are very caring and the medicines have no side effects. I'm grateful for their patient approach and detailed explanations.",
-      duration: "Treated in 3 months",
-      location: "Bangalore",
-      beforeAfter: {
-        before: "Chronic eczema, constant itching",
-        after: "Clear, healthy skin, no recurrence",
-      },
-    },
-    {
       name: "Murugan S",
       age: 52,
       condition: "Arthritis",
@@ -233,7 +219,7 @@ export function AboutTestimonials() {
         </div>
 
         {/* Stats */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-6 text-center">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
           <div className="bg-white rounded-2xl p-6 shadow-lg">
             <div className="text-3xl font-bold text-green-600 mb-2">4.9/5</div>
             <div className="text-sm text-gray-600">Average Rating</div>
@@ -241,10 +227,6 @@ export function AboutTestimonials() {
           <div className="bg-white rounded-2xl p-6 shadow-lg">
             <div className="text-3xl font-bold text-blue-600 mb-2">1000+</div>
             <div className="text-sm text-gray-600">Success Stories</div>
-          </div>
-          <div className="bg-white rounded-2xl p-6 shadow-lg">
-            <div className="text-3xl font-bold text-purple-600 mb-2">95%</div>
-            <div className="text-sm text-gray-600">Satisfaction Rate</div>
           </div>
           <div className="bg-white rounded-2xl p-6 shadow-lg">
             <div className="text-3xl font-bold text-orange-600 mb-2">29</div>

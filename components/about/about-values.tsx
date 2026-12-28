@@ -23,11 +23,11 @@ export function AboutValues() {
     {
       icon: Shield,
       title: "Traditional Excellence",
-      description: "Preserving and practicing authentic Siddha and Homeopathy medicine with proven results.",
+      description: "Preserving and practicing authentic Siddha and Homeopathy medicine.",
       color: "from-green-500 to-emerald-500",
       bgColor: "bg-green-50",
       iconColor: "text-green-600",
-      features: ["Authentic methods", "Proven results", "Time-tested remedies"],
+      features: ["Authentic methods", "Time-tested remedies"],
     },
     {
       icon: Users,
@@ -60,11 +60,11 @@ export function AboutValues() {
       icon: Leaf,
       title: "Natural Healing",
       description:
-        "100% natural medicines with no side effects, focusing on root cause treatment and holistic wellness.",
+        "Natural medicines, focusing on root cause treatment and holistic wellness.",
       color: "from-green-600 to-teal-500",
       bgColor: "bg-green-50",
       iconColor: "text-green-600",
-      features: ["No side effects", "Natural ingredients", "Holistic approach"],
+      features: ["Natural ingredients", "Holistic approach"],
     },
     {
       icon: Star,
@@ -73,7 +73,7 @@ export function AboutValues() {
       color: "from-yellow-500 to-amber-500",
       bgColor: "bg-yellow-50",
       iconColor: "text-yellow-600",
-      features: ["5-star rating", "Patient satisfaction", "Proven outcomes"],
+      features: ["5-star rating", "Patient satisfaction"],
     },
     {
       icon: Globe,

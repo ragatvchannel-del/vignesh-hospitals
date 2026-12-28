@@ -11,7 +11,7 @@ export function TreatmentsPreview() {
       icon: Stethoscope,
       id: "asthma",
       title: "Asthma allergy",
-      description: "Natural respiratory care with proven Siddha remedies",
+      description: "Natural respiratory care with Siddha remedies",
       duration: "3-6 months",
     },
     {
@@ -60,7 +60,7 @@ export function TreatmentsPreview() {
       icon: MoreHorizontal,
       id: "male-impotency",
       title: "Impotency/Infertility",
-      description: "Confidential treatment with proven results",
+      description: "Confidential consultation and care",
       duration: "4-8 months",
     }
   ]
@@ -74,8 +74,7 @@ export function TreatmentsPreview() {
             Comprehensive <span className="text-green-600">Treatment Options</span>
           </h3>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            We specialize in treating chronic conditions with natural, time-tested remedies that provide lasting relief
-            without side effects.
+            We specialize in treating chronic conditions with natural, time-tested remedies and a plan made for you.
           </p>
         </div>
 

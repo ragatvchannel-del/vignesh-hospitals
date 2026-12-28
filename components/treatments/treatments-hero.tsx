@@ -15,10 +15,10 @@ export function TreatmentsHero() {
   }, [])
 
   const highlights = [
-    { icon: Leaf, label: "100% Natural", sublabel: "No Side Effects" },
+    { icon: Leaf, label: "Personal", sublabel: "Care Plans" },
     { icon: Heart, label: "Root Cause", sublabel: "Treatment" },
     { icon: Award, label: "29+ Years", sublabel: "Experience" },
-    { icon: Stethoscope, label: "Proven", sublabel: "Results" },
+    { icon: Stethoscope, label: "3 Branches", sublabel: "In Salem" },
   ]
 
   return (
@@ -46,8 +46,8 @@ export function TreatmentsHero() {
               </h1>
 
               <p className="text-xl text-white/90 leading-relaxed max-w-2xl">
-                We provide comprehensive treatments using proven Siddha and Homeopathy techniques that address the root
-                cause of diseases, not just symptoms. Experience natural healing with lasting results.
+                We provide comprehensive treatments using Siddha and Homeopathy techniques that address the root
+                cause of diseases, not just symptoms. Your plan is based on your own symptoms and history.
               </p>
             </div>
 
@@ -62,7 +62,7 @@ export function TreatmentsHero() {
               <Button
                 variant="outline"
                 size="lg"
-                className="border-white/30 text-white hover:bg-white/10 px-8 py-4 text-lg font-medium"
+                className="bg-transparent border-white/30 text-white hover:bg-white/10 hover:text-white px-8 py-4 text-lg font-medium"
                 asChild
               >
                 <Link href="/appointment">Book Consultation</Link>

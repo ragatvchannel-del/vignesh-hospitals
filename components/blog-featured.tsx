@@ -11,7 +11,7 @@ export function BlogFeatured() {
     id: "1",
     title: "Natural Remedies for Seasonal Allergies: Ancient Wisdom for Modern Problems",
     excerpt:
-      "Discover time-tested Siddha medicine approaches to combat seasonal allergies without side effects. Learn about powerful herbs and lifestyle changes that can provide lasting relief from sneezing, congestion, and respiratory issues.",
+      "Discover time-tested Siddha medicine approaches to combat seasonal allergies. Learn about powerful herbs and lifestyle changes that can provide lasting relief from sneezing, congestion, and respiratory issues.",
     image: "/images/blogsimages/Natural Remedies for Seasonal Allergies Ancient Wisdom for Modern Problems in indian Style.jpeg",
     category: "Natural Remedies",
     author: "Dr. R. Ragavendra Balaji",

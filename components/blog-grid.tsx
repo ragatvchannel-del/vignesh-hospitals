@@ -15,7 +15,7 @@ const blogPosts = [
     id: "2",
     title: "The Power of Homeopathy in Treating Chronic Digestive Issues",
     excerpt:
-      "Understanding how homeopathic remedies work at the cellular level to restore digestive health. Case studies and treatment protocols from our 29 years of practice.",
+      "Understanding how homeopathic remedies work at the cellular level to restore digestive health. Includes treatment approaches, diet guidelines and when to seek help.",
     image: "/images/blogsimages/2power.jpeg",
     category: "Traditional Medicine",
     author: "Dr. R. Ragavendra Balaji",
