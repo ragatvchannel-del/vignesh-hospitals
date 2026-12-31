@@ -3,6 +3,7 @@
 import type React from "react"
 import { useState, useRef } from "react"
 import { StaffPanel } from "@/components/staff-panel"
+import { ONLINE_CONSULTATION_URL } from "@/lib/online-consultation"
 
 const TREATMENTS = [
   "Asthma",
@@ -28,10 +29,6 @@ const BRANCHES = [
   {
     label: "Vignesh Hospital - Junction Branch",
     wa: "919616213713",
-  },
-  {
-    label: "Online Doctor Consultation",
-    wa: "919626361797",
   },
 ] as const
 
@@ -501,6 +498,12 @@ export function AppointmentForm({ doctorName, doctorWhatsapp }: AppointmentFormP
                   {branch.label}
                 </button>
               ))}
+              <a
+                href={ONLINE_CONSULTATION_URL}
+                className="min-h-[46px] px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-[15px] flex items-center justify-center text-center transition-colors"
+              >
+                Online Doctor Consultation - See fee and book
+              </a>
             </div>
             {waLink && (
               <p className="text-[13px] text-gray-600 mt-3">
