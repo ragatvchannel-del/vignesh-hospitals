@@ -18,7 +18,8 @@ export function HeroSection() {
       <div className="absolute top-40 right-20 w-16 h-16 bg-blue-200 rounded-full opacity-20 animate-pulse delay-1000"></div>
       <div className="absolute bottom-40 left-20 w-12 h-12 bg-orange-200 rounded-full opacity-20 animate-pulse delay-2000"></div>
 
-      <div className="container mx-auto px-4 py-16 lg:py-24">
+      {/* "relative" keeps the floating circles behind the text */}
+      <div className="relative container mx-auto px-4 py-16 lg:py-24">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           {/* Left Content */}
           <div className="space-y-8">
@@ -49,6 +50,30 @@ export function HeroSection() {
                 <Link href="/siddha-hospital-salem" className="text-green-700 underline">Siddha hospital</Link> and{" "}
                 <Link href="/homeopathy-hospital-salem" className="text-green-700 underline">homeopathy hospital</Link>.
               </p>
+            </div>
+
+            {/* Booking Buttons */}
+            <div className="flex flex-col sm:flex-row sm:flex-wrap gap-4">
+              <Button
+                asChild
+                size="lg"
+                className="relative z-10 w-full sm:w-auto bg-green-600 hover:bg-green-700 text-white px-8 py-3"
+              >
+                <Link href="/appointment">
+                  <Calendar className="w-5 h-5 mr-2" />
+                  Book Appointment
+                </Link>
+              </Button>
+              <Button
+                asChild
+                size="lg"
+                className="relative z-10 w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white px-8 py-3"
+              >
+                <a href={ONLINE_CONSULTATION_URL}>
+                  <Video className="w-5 h-5 mr-2" />
+                  Online Video Consultation
+                </a>
+              </Button>
             </div>
 
             {/* Key Features */}
@@ -91,28 +116,8 @@ export function HeroSection() {
               </div>
             </div>
 
-            {/* CTA Buttons */}
+            {/* Call Button */}
             <div className="flex flex-col sm:flex-row sm:flex-wrap gap-4">
-              <Button
-                asChild
-                size="lg"
-                className="relative z-10 w-full sm:w-auto bg-green-600 hover:bg-green-700 text-white px-8 py-3"
-              >
-                <Link href="/appointment">
-                  <Calendar className="w-5 h-5 mr-2" />
-                  Book Appointment
-                </Link>
-              </Button>
-              <Button
-                asChild
-                size="lg"
-                className="relative z-10 w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white px-8 py-3"
-              >
-                <a href={ONLINE_CONSULTATION_URL}>
-                  <Video className="w-5 h-5 mr-2" />
-                  Online Video Consultation
-                </a>
-              </Button>
               <Button
                 asChild
                 size="lg"
