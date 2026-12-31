@@ -2,6 +2,7 @@ import { HeroSection } from "@/components/hero-section"
 import { AboutPreview } from "@/components/about-preview"
 import { TreatmentsPreview } from "@/components/treatments-preview"
 import { DoctorsPreview } from "@/components/doctors-preview"
+import { OnlineConsultationSection } from "@/components/online-consultation-section"
 import { GoogleReviews } from "@/components/google-reviews"
 import { StatsSection } from "@/components/stats-section"
 import { CTASection } from "@/components/cta-section"
@@ -42,6 +43,8 @@ export default function HomePage() {
       <section aria-label="Our doctors preview">
         <DoctorsPreview />
       </section>
+
+      <OnlineConsultationSection />
       
       <section aria-label="Google reviews">
         <GoogleReviews />

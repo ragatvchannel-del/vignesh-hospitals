@@ -4,6 +4,7 @@ import type { Metadata } from "next"
 import { AlertTriangle, Calendar, CheckCircle, Phone } from "lucide-react"
 import { Breadcrumbs } from "@/components/breadcrumbs"
 import { FaqSection } from "@/components/faq-section"
+import { OnlineConsultationBox } from "@/components/online-consultation-box"
 import { Button } from "@/components/ui/button"
 import WhatsAppPopup from "@/components/WhatsAppPopup"
 import { blogPath } from "@/lib/blog-slugs"
@@ -70,6 +71,8 @@ export default async function TreatmentPage({ params }: PageProps) {
         </header>
 
         <div className="space-y-8">
+          <OnlineConsultationBox />
+
           <section className="bg-white rounded-xl border p-6">
             <h2 className="text-2xl font-bold text-gray-900 mb-4">Common symptoms</h2>
             <ul className="grid sm:grid-cols-2 gap-3">

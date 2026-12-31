@@ -2,9 +2,10 @@
 
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
-import { Calendar, Phone, MapPin, Clock, Star, Shield, Heart, Users, Award } from "lucide-react"
+import { Calendar, Phone, MapPin, Clock, Star, Shield, Heart, Users, Award, Video } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
+import { ONLINE_CONSULTATION_URL } from "@/lib/online-consultation"
 
 export function HeroSection() {
   return (
@@ -91,7 +92,7 @@ export function HeroSection() {
             </div>
 
             {/* CTA Buttons */}
-            <div className="flex flex-col sm:flex-row gap-4">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap gap-4">
               <Button
                 asChild
                 size="lg"
@@ -101,6 +102,16 @@ export function HeroSection() {
                   <Calendar className="w-5 h-5 mr-2" />
                   Book Appointment
                 </Link>
+              </Button>
+              <Button
+                asChild
+                size="lg"
+                className="relative z-10 w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white px-8 py-3"
+              >
+                <a href={ONLINE_CONSULTATION_URL}>
+                  <Video className="w-5 h-5 mr-2" />
+                  Online Video Consultation
+                </a>
               </Button>
               <Button
                 asChild

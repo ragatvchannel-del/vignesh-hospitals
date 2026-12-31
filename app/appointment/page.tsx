@@ -1,4 +1,5 @@
 import { AppointmentForm } from "@/components/appointment-form"
+import { VisitChoice } from "@/components/visit-choice"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Clock, MapPin, Phone, Calendar } from 'lucide-react'
 import { pageMetadata } from "@/lib/seo"
@@ -24,8 +25,10 @@ export default function AppointmentPage() {
           </p>
         </header>
 
+        <VisitChoice formId="visit-form" />
+
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          <section className="lg:col-span-2" aria-label="Appointment booking form">
+          <section id="visit-form" className="lg:col-span-2 scroll-mt-40" aria-label="Appointment booking form">
             <AppointmentForm />
           </section>
 

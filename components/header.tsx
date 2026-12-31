@@ -15,8 +15,13 @@ import {
   NavigationMenuTrigger,
   navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu"
+import { ONLINE_CONSULTATION_URL } from "@/lib/online-consultation"
 import { treatmentPath } from "@/lib/treatments"
 import { cn } from "@/lib/utils"
+
+// Less space between menu items on small laptops, so the hospital name stays on one line
+const navItemTight = "lg:max-xl:px-2"
+const navItemStyle = cn(navigationMenuTriggerStyle(), navItemTight)
 
 export function Header() {
   const [isOpen, setIsOpen] = React.useState(false)
@@ -60,17 +65,17 @@ export function Header() {
         <NavigationMenu className="hidden lg:flex">
           <NavigationMenuList>
             <NavigationMenuItem>
-              <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
+              <NavigationMenuLink asChild className={navItemStyle}>
                 <Link href="/">Home</Link>
               </NavigationMenuLink>
             </NavigationMenuItem>
             <NavigationMenuItem>
-              <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
+              <NavigationMenuLink asChild className={navItemStyle}>
                 <Link href="/about">About</Link>
               </NavigationMenuLink>
             </NavigationMenuItem>
             <NavigationMenuItem>
-              <NavigationMenuTrigger>Treatments</NavigationMenuTrigger>
+              <NavigationMenuTrigger className={navItemTight}>Treatments</NavigationMenuTrigger>
               <NavigationMenuContent>
                 <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px]">
                   {treatments.map((treatment) => (
@@ -82,17 +87,22 @@ export function Header() {
               </NavigationMenuContent>
             </NavigationMenuItem>
             <NavigationMenuItem>
-              <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
+              <NavigationMenuLink asChild className={navItemStyle}>
                 <Link href="/doctors">Doctors</Link>
               </NavigationMenuLink>
             </NavigationMenuItem>
             <NavigationMenuItem>
-              <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
+              <NavigationMenuLink asChild className={navItemStyle}>
+                <a href={ONLINE_CONSULTATION_URL}>Online Consultation</a>
+              </NavigationMenuLink>
+            </NavigationMenuItem>
+            <NavigationMenuItem>
+              <NavigationMenuLink asChild className={navItemStyle}>
                 <Link href="/blog">Blog</Link>
               </NavigationMenuLink>
             </NavigationMenuItem>
             <NavigationMenuItem>
-              <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
+              <NavigationMenuLink asChild className={navItemStyle}>
                 <Link href="/contact">Contact</Link>
               </NavigationMenuLink>
             </NavigationMenuItem>
@@ -124,6 +134,7 @@ export function Header() {
                 <Link href="/about" onClick={() => setIsOpen(false)}>About</Link>
                 <Link href="/treatments" onClick={() => setIsOpen(false)}>Treatments</Link>
                 <Link href="/doctors" onClick={() => setIsOpen(false)}>Doctors</Link>
+                <a href={ONLINE_CONSULTATION_URL} onClick={() => setIsOpen(false)}>Online Consultation</a>
                 <Link href="/gallery" onClick={() => setIsOpen(false)}>Gallery</Link>
                 <Link href="/blog" onClick={() => setIsOpen(false)}>Blog</Link>
                 <Link href="/contact" onClick={() => setIsOpen(false)}>Contact</Link>

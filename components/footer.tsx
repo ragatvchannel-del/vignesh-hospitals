@@ -12,6 +12,7 @@ import {
   Youtube,
   MessageCircle,
 } from "lucide-react"
+import { ONLINE_CONSULTATION_URL } from "@/lib/online-consultation"
 import { treatmentPath } from "@/lib/treatments"
 
 export function Footer() {
@@ -105,6 +106,12 @@ export function Footer() {
               >
                 Book Appointment
               </Link>
+              <a
+                href={ONLINE_CONSULTATION_URL}
+                className="block text-gray-300 hover:text-emerald-400 transition-colors text-sm"
+              >
+                Online Video Consultation
+              </a>
               <Link href="/contact" className="block text-gray-300 hover:text-emerald-400 transition-colors text-sm">
                 Contact &amp; Directions
               </Link>
